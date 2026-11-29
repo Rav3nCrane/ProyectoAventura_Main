@@ -7,7 +7,8 @@ import proyectoAventura.guardianes.caballero.ReinaJuramento;
 import java.util.Random;
 
 public class proyectoAventura {
-	public static void main(String[] args) {
+
+	public void main(String[] args) {
 		// Objetos a utilizar
 		Scanner sc = new Scanner(System.in);
 		Random rd = new Random();
@@ -44,21 +45,16 @@ public class proyectoAventura {
 		}
 		// Inicializa la partida tras insertar la clave
 		System.out.println("Empieza la partida");
-		// Creo un nuevo objeto de nombre "newObj" referenciando a Prueba.java
-		Prueba newObj = new Prueba();
-		newObj.Texto1();
-		newObj.Texto2();
 
-//		ReinaJuramento boss3 = new ReinaJuramento();
-//		boss3.pruebaCombate();
-
-		DatosCompartidos.dialogoActual = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.";
-		
 		// CREAR LOS TRES PERSONAJES
 
 		hunterMago mago = new hunterMago();
 		hunterNigromante nigromante = new hunterNigromante();
 		hunterCaballero caballero = new hunterCaballero();
+		
+		// Crear el combate
+		
+		MotorCombate spar = new MotorCombate();
 
 		// PREVISUALIZACION HORIZONTAL DE LAS TRES CLASES
 
@@ -136,6 +132,7 @@ public class proyectoAventura {
         int defensa = 0;
         int velocidad = 0;
         int mana = 0;
+        int estamina = 0;
 
         // SELECCIONAR DATOS DEL PERSONAJE
         if (opcion == 1) {
@@ -163,6 +160,7 @@ public class proyectoAventura {
             defensa = caballero.defensa;
             velocidad = caballero.velocidad;
             mana = caballero.mana;
+            estamina = caballero.estamina;
 
             ruta = caballero.ruta;
             finalJuego = caballero.finalJuego;
@@ -188,15 +186,37 @@ public class proyectoAventura {
         System.out.println("\nRuta seleccionada: " + ruta);
 		
 		MotorDialogo msg = new MotorDialogo();
-		msg.dialogo();
 		
-		DatosCompartidos.dialogoActual ="In Java, you cannot call .equals() directly on a primitive char, because primitive types do not have methods. Use the == operator to compare char values directly, or use .equals() only if you have Character wrapper objects or String objects.\r\n"
-				+ "• Primitive char (==): Compares character values directly ('a' == 'a' is true).\r\n"
-				+ "• Character wrapper class (.equals()): Compares the wrapped character values (Character.valueOf('a').equals('a') is true).\r\n"
-				+ "• String objects (.equals()): Compares sequences of characters by content rather than memory reference.\r\n"
-				+ "Users on Stack Overflow agree that == is standard for primitive char comparisons while .equals() applies to object types like Character and String.\r\n"
-				+ "Are you working with primitive char, Character objects, or String values in your code?\r\n"
+		DatosCompartidos.dialogoActual ="Hace cientos de años, en un reino medieval llamado Eldoria, existía un pequeño pueblo conocido como "
+				+ "Valdoria. Era un lugar próspero, rodeado de bosques, montañas y antiguos caminos comerciales. Sus "
+				+ "habitantes vivían de la agricultura, la minería y el comercio, y el pueblo era conocido por su gran "
+				+ "campanario, cuya campana sonaba cada noche para anunciar el descanso. "
+				+ "Sin embargo, bajo sus cimientos se ocultaba algo mucho más antiguo: una cámara subterránea "
+				+ "construida sobre un lugar conocido como el Umbral, un punto donde, según las antiguas creencias, se "
+				+ "encontraban el mundo de los vivos y el de los muertos. "
+				+ "Todo cambió durante una época de hambruna y enfermedad que terminó devastando el pueblo. Ante "
+				+ "la muerte de cientos de habitantes, el gobernante de Valdoria y un grupo de eruditos intentaron "
+				+ "realizar un ritual prohibido para evitar que las almas de los fallecidos abandonasen el mundo. "
+				+ "El ritual debía conservar las almas temporalmente hasta encontrar una manera de devolverles la vida. "
+				+ "Sin embargo, algo salió mal. "
+				+ "La campana del pueblo comenzó a sonar por sí sola, el cielo se oscureció y una niebla negra cubrió las "
+				+ "calles. Las almas quedaron atrapadas entre ambos mundos y los habitantes que todavía permanecían "
+				+ "vivos desaparecieron sin dejar rastro. "
+				+ "\nLA NOCHE DEL ÚLTIMO REPIQUE "
+				+ "Aquella noche pasó a conocerse como La Noche del Último Repique. Desde entonces, Valdoria permanece "
+				+ "aislada del resto del reino. Sus edificios están destruidos, los caminos han desaparecido bajo la vegetación "
+				+ "y las almas de sus antiguos habitantes continúan vagando por sus calles. "
+				+ "Pero no todas están libres. Algunas fueron encerradas en objetos, otras permanecen dentro de "
+				+ "criaturas deformadas y otras han perdido completamente sus recuerdos. "
+				+ "Con el paso de los siglos, cuatro grandes sellos quedaron establecidos alrededor del Umbral para "
+				+ "impedir que las almas escapasen o que alguien pudiera controlarlas. Estos sellos están protegidos por "
+				+ "los llamados Guardianes de Almas. "
+				+ "Son seres que anteriormente estuvieron relacionados con los habitantes de Valdoria, aunque la "
+				+ "maldición los transformó en criaturas monstruosas encargadas de proteger las almas. "
 				+ "";
 		msg.dialogo();
+		
+		spar.combate();
+		System.out.println(spar.combate());
 	}
 }

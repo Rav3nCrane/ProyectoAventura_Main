@@ -5,12 +5,13 @@ public class hunterCaballero {
 	
 	
 	// ESTADISTICAS
-    int vida = 10;
-    int ataqueFisico = 9;
-    int poderMagico = 1;
-    int defensa = 10;
+    int vida = 50;
+    int ataqueFisico = 18;
+    int poderMagico = 12;
+    int defensa = 7;
     int velocidad = 4;
-    int mana = 2;
+    int mana = 5;
+    int estamina = 10;
 
     // RUTA Y FINAL
     String ruta = "Ruta del Juramento";
@@ -33,6 +34,7 @@ public class hunterCaballero {
         System.out.println("Defensa: " + defensa);
         System.out.println("Velocidad: " + velocidad);
         System.out.println("Mana: " + mana);
+        System.out.println("Estamina: " + estamina);
 
     }
 }

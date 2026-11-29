@@ -1,9 +1,11 @@
 package proyectoAventura;
 
 import java.util.Random;
+import java.util.Scanner;
 
 public class MotorDialogo {
 	public void dialogo() {
+		Scanner sc = new Scanner(System.in);
 		Random rd = new Random();
 		String txt = DatosCompartidos.dialogoActual;
 		int saltoLinea = 0;
@@ -19,7 +21,7 @@ public class MotorDialogo {
 					}
 				}
 				System.out.print(txt.charAt(i));
-				Thread.sleep(rd.nextInt(30));
+				Thread.sleep(rd.nextInt(10));
 			} catch (Exception e) {
 				// TODO: handle exception
 			}
