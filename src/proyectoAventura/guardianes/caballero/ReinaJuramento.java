@@ -5,13 +5,13 @@ public class ReinaJuramento {
 	
 	
 	// ESTADISTICAS
-    public static int vida = 70;
-    public static int ataqueFisico = 10;
-    public static int poderMagico = 12;
-    public static int defensa = 4;
-    public static int velocidad = 8;
-    public static int mana = 5;
-    public static int estamina = 8;
+    public static int vida = 310;
+    public static int ataqueFisico = 24;
+    public static int poderMagico = 18;
+    public static int defensa = 16;
+    public static int velocidad = 10;
+    public static int mana = 20;
+    public static int estamina = 22;
 
     // RUTA Y FINAL
     String ruta = "Ruta del Juramento";
@@ -27,7 +27,7 @@ public class ReinaJuramento {
 
     void StatsReinaJuramento() {
 
-        System.out.println("=== REINA JURAMENTO ===");
+        System.out.println("=== LA REINA DEL JURAMENTO ROTO===");
         System.out.println("Vida: " + vida);
         System.out.println("Ataque fisico: " + ataqueFisico);
         System.out.println("Poder magico: " + poderMagico);

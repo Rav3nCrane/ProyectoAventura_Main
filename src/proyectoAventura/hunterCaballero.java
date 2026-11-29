@@ -9,13 +9,13 @@ public class hunterCaballero {
 	
 	
 	// ESTADISTICAS
-    int vida = 50;
-    int ataqueFisico = 18;
-    int poderMagico = 12;
-    int defensa = 7;
-    int velocidad = 4;
-    int mana = 5;
-    int estamina = 10;
+    int vida = 165;
+    int ataqueFisico = 20;
+    int poderMagico = 5;
+    int defensa = 15;
+    int velocidad = 6;
+    int mana = 10;
+    int estamina = 22;
 
     // RUTA Y FINAL
     String ruta = "Ruta del Juramento";
