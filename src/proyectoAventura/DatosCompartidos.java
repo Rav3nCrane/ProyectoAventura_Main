@@ -18,4 +18,6 @@ public class DatosCompartidos {
     public static int velocidadGuardian;
     public static int manaGuardian;
     public static int estaminaGuardian;
+    // Victoria minijuego?
+    public static boolean minijuegoGanado;
 }
