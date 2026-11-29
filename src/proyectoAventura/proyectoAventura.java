@@ -202,7 +202,7 @@ public class proyectoAventura {
 				+ "La campana del pueblo comenzó a sonar por sí sola, el cielo se oscureció y una niebla negra cubrió las "
 				+ "calles. Las almas quedaron atrapadas entre ambos mundos y los habitantes que todavía permanecían "
 				+ "vivos desaparecieron sin dejar rastro. "
-				+ "\nLA NOCHE DEL ÚLTIMO REPIQUE "
+				+ "\nLA NOCHE DEL ÚLTIMO REPIQUE\n "
 				+ "Aquella noche pasó a conocerse como La Noche del Último Repique. Desde entonces, Valdoria permanece "
 				+ "aislada del resto del reino. Sus edificios están destruidos, los caminos han desaparecido bajo la vegetación "
 				+ "y las almas de sus antiguos habitantes continúan vagando por sus calles. "
@@ -214,9 +214,34 @@ public class proyectoAventura {
 				+ "Son seres que anteriormente estuvieron relacionados con los habitantes de Valdoria, aunque la "
 				+ "maldición los transformó en criaturas monstruosas encargadas de proteger las almas. "
 				+ "";
+		// Introducción común
 		msg.dialogo();
 		
-		spar.combate();
-		System.out.println(spar.combate());
+		// Diferentes rutas
+		if (ruta.equals(caballero.ruta)) {
+			System.out.println("Ruta del caballero");
+			
+			// Establece las estadísticas del cazador
+			
+			DatosCompartidos.vidaHunter = vida;
+			DatosCompartidos.ataqueFisicoHunter = ataqueFisico;
+			DatosCompartidos.poderMagicoHunter = poderMagico;
+			DatosCompartidos.defensaHunter = defensa;
+			DatosCompartidos.velocidadHunter = velocidad;
+			DatosCompartidos.manaHunter = mana;
+			DatosCompartidos.estaminaHunter = estamina;
+			
+			// Simulación de la selección de guardian: ReinaJuramento:
+			
+			DatosCompartidos.vidaGuardian = ReinaJuramento.vida;
+			DatosCompartidos.ataqueFisicoGuardian = ReinaJuramento.ataqueFisico;
+			DatosCompartidos.poderMagicoGuardian = ReinaJuramento.poderMagico;
+			DatosCompartidos.defensaGuardian = ReinaJuramento.defensa;
+			DatosCompartidos.velocidadGuardian = ReinaJuramento.velocidad;
+			DatosCompartidos.manaGuardian = ReinaJuramento.mana;
+			DatosCompartidos.estaminaGuardian = ReinaJuramento.estamina;
+			
+			spar.combate();
+		}
 	}
 }

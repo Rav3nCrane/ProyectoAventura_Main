@@ -5,13 +5,13 @@ public class ReinaJuramento {
 	
 	
 	// ESTADISTICAS
-    int vida = 70;
-    int ataqueFisico = 10;
-    int poderMagico = 12;
-    int defensa = 4;
-    int velocidad = 8;
-    int mana = 5;
-    int estamina = 8;
+    public static int vida = 70;
+    public static int ataqueFisico = 10;
+    public static int poderMagico = 12;
+    public static int defensa = 4;
+    public static int velocidad = 8;
+    public static int mana = 5;
+    public static int estamina = 8;
 
     // RUTA Y FINAL
     String ruta = "Ruta del Juramento";

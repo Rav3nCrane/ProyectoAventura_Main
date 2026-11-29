@@ -21,7 +21,7 @@ public class MotorDialogo {
 					}
 				}
 				System.out.print(txt.charAt(i));
-				Thread.sleep(rd.nextInt(10));
+				Thread.sleep(rd.nextInt(5));
 			} catch (Exception e) {
 				// TODO: handle exception
 			}

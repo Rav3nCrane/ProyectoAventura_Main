@@ -13,26 +13,26 @@ public class MotorCombate {
 		boolean combate = false;
 
 		// Jugador
-		int vidaHunter = 50;
-		int ataqueFisicoHunter = 18;
-		int poderMagicoHunter = 12;
-		int defensaHunter = 7;
-		int velocidadHunter = 4;
-		int manaHunter = 5;
-		int estaminaHunter = 10;
-		final int maxManaHunter = manaHunter;
-		final int maxEstaminaHunter = estaminaHunter;
+		int vidaHunter = DatosCompartidos.vidaHunter;
+		int ataqueFisicoHunter = DatosCompartidos.ataqueFisicoHunter;
+		int poderMagicoHunter = DatosCompartidos.poderMagicoHunter;
+		int defensaHunter = DatosCompartidos.defensaHunter;
+		int velocidadHunter = DatosCompartidos.velocidadHunter;
+		int manaHunter = DatosCompartidos.manaHunter;
+		int estaminaHunter = DatosCompartidos.estaminaHunter;
+		final int maxManaHunter = DatosCompartidos.manaHunter;
+		final int maxEstaminaHunter = DatosCompartidos.estaminaHunter;
 
 		// Enemigo
-		int vidaGuardian = 70;
-		int ataqueFisicoGuardian = 10;
-		int poderMagicoGuardian = 12;
-		int defensaGuardian = 4;
-		int velocidadGuardian = 8;
-		int manaGuardian = 5;
-		int estaminaGuardian = 8;
-		final int maxManaGuardian = manaGuardian;
-		final int maxEstaminaGuardian = estaminaGuardian;
+		int vidaGuardian = DatosCompartidos.vidaGuardian;
+		int ataqueFisicoGuardian = DatosCompartidos.ataqueFisicoGuardian;
+		int poderMagicoGuardian = DatosCompartidos.poderMagicoGuardian;
+		int defensaGuardian = DatosCompartidos.defensaGuardian;
+		int velocidadGuardian = DatosCompartidos.velocidadGuardian;
+		int manaGuardian = DatosCompartidos.manaGuardian;
+		int estaminaGuardian = DatosCompartidos.estaminaGuardian;
+		final int maxManaGuardian = DatosCompartidos.manaGuardian;
+		final int maxEstaminaGuardian = DatosCompartidos.estaminaGuardian;
 
 		// Combate por turnos:
 		combate = true;
@@ -41,7 +41,7 @@ public class MotorCombate {
 
 			System.out.println("\n=== GUARDIÁN === VIDA: " + vidaGuardian + " DEFENSA: " + defensaGuardian + " MANA: "
 					+ manaGuardian + " ESTAMINA: " + estaminaGuardian + " ===");
-			System.out.println("=== JUGADOR === VIDA: " + vidaHunter + " DEFENSA: " + defensaHunter + " MANA: "
+			System.out.println("=== CAZADOR === VIDA: " + vidaHunter + " DEFENSA: " + defensaHunter + " MANA: "
 					+ manaHunter + " ESTAMINA: " + estaminaHunter + " ===\n");
 
 			// ¿Qué hace el jugador?
@@ -62,21 +62,21 @@ public class MotorCombate {
 			}
 
 			// ¿Es válida la jugada? Se calcula también el daño que hará
-			int danoHunter;
+			int danioHunter;
 			if (opcion == 1 && estaminaHunter >= 1) {
 				estaminaHunter -= 1;
-				danoHunter = Math.max(0, ataqueFisicoHunter - defensaGuardian);
+				danioHunter = Math.max(0, ataqueFisicoHunter - defensaGuardian);
 			} else if (opcion == 2 && estaminaHunter >= 3) {
 				estaminaHunter -= 3;
-				danoHunter = Math.max(0, ataqueFisicoHunter * 2 - defensaGuardian);
+				danioHunter = Math.max(0, ataqueFisicoHunter * 2 - defensaGuardian);
 			} else if (opcion == 3 && manaHunter >= 2) {
 				manaHunter -= 2;
-				danoHunter = Math.max(0, poderMagicoHunter - defensaGuardian);
+				danioHunter = Math.max(0, poderMagicoHunter - defensaGuardian);
 			} else if (opcion == 4 && manaHunter >= 4) {
 				manaHunter -= 4;
-				danoHunter = Math.max(0, poderMagicoHunter * 2 - defensaGuardian);
+				danioHunter = Math.max(0, poderMagicoHunter * 2 - defensaGuardian);
 			} else if (opcion == 5) {
-				danoHunter = 0;
+				danioHunter = 0;
 				estaminaHunter = Math.min(maxEstaminaHunter, estaminaHunter + 2);
 				manaHunter = Math.min(maxManaHunter, manaHunter + 1);
 				System.out.println("\nDescansas y recuperas energía.");
@@ -96,24 +96,24 @@ public class MotorCombate {
 			if (manaGuardian >= 4)
 				validas.add(4);
 
-			int danoGuardian;
+			int danioGuardian;
 			if (!validas.isEmpty()) {
 				int atkGuardian = validas.get(rd.nextInt(validas.size()));
 				if (atkGuardian == 1) {
 					estaminaGuardian -= 1;
-					danoGuardian = Math.max(0, ataqueFisicoGuardian - defensaHunter);
+					danioGuardian = Math.max(0, ataqueFisicoGuardian - defensaHunter);
 				} else if (atkGuardian == 2) {
 					estaminaGuardian -= 3;
-					danoGuardian = Math.max(0, ataqueFisicoGuardian * 2 - defensaHunter);
+					danioGuardian = Math.max(0, ataqueFisicoGuardian * 2 - defensaHunter);
 				} else if (atkGuardian == 3) {
 					manaGuardian -= 2;
-					danoGuardian = Math.max(0, poderMagicoGuardian - defensaHunter);
+					danioGuardian = Math.max(0, poderMagicoGuardian - defensaHunter);
 				} else {
 					manaGuardian -= 4;
-					danoGuardian = Math.max(0, poderMagicoGuardian * 2 - defensaHunter);
+					danioGuardian = Math.max(0, poderMagicoGuardian * 2 - defensaHunter);
 				}
 			} else {
-				danoGuardian = 0; // descansa
+				danioGuardian = 0; // descansa
 				estaminaGuardian = Math.min(maxEstaminaGuardian, estaminaGuardian + 2);
 				manaGuardian = Math.min(maxManaGuardian, manaGuardian + 1);
 				System.out.println("El guardián descansa.");
@@ -132,12 +132,12 @@ public class MotorCombate {
 			// El más rápido de los dos actúa primero
 			if (ventaja == 1) {
 				System.out.println("\nActúas primero.");
-				vidaGuardian = Math.max(0, vidaGuardian - danoHunter);
-				System.out.println("Infliges " + danoHunter + " de daño al guardián.");
+				vidaGuardian = Math.max(0, vidaGuardian - danioHunter);
+				System.out.println("Infliges " + danioHunter + " de daño al guardián.");
 			} else {
 				System.out.println("\nEl guardián actúa primero.");
-				vidaHunter = Math.max(0, vidaHunter - danoGuardian);
-				System.out.println("El guardián te inflige " + danoGuardian + " de daño.");
+				vidaHunter = Math.max(0, vidaHunter - danioGuardian);
+				System.out.println("El guardián te inflige " + danioGuardian + " de daño.");
 			}
 
 			// Comprueba si alguno ha caído
@@ -149,12 +149,12 @@ public class MotorCombate {
 			if (combate) {
 				if (ventaja == 1) {
 					System.out.println("Ahora es turno del guardián.");
-					vidaHunter = Math.max(0, vidaHunter - danoGuardian);
-					System.out.println("El guardián te inflige " + danoGuardian + " de daño.");
+					vidaHunter = Math.max(0, vidaHunter - danioGuardian);
+					System.out.println("El guardián te inflige " + danioGuardian + " de daño.");
 				} else {
 					System.out.println("Ahora te toca.");
-					vidaGuardian = Math.max(0, vidaGuardian - danoHunter);
-					System.out.println("Infliges " + danoHunter + " de daño al guardián.");
+					vidaGuardian = Math.max(0, vidaGuardian - danioHunter);
+					System.out.println("Infliges " + danioHunter + " de daño al guardián.");
 				}
 
 				// Comprueba nuevamente
