@@ -34,7 +34,7 @@ public class hunterCaballero {
 		System.out.println("Estamina: " + estamina);
 	}
 
-	void Minijuego1Caballero() {
+	static void Minijuego1Caballero() {
 
 		// ########################################################### MINIJUEGO 1
 		// #############################################################################
