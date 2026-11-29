@@ -7,7 +7,7 @@ import java.util.Random;
 import java.util.Scanner;
 
 public class MotorCombate {
-	public boolean combate() {
+	public static boolean combate() {
 		Scanner sc = new Scanner(System.in);
 		Random rd = new Random();
 		boolean combate = false;
