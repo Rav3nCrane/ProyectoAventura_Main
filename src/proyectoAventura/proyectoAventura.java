@@ -139,8 +139,8 @@ public class proyectoAventura {
             mana = mago.mana;
 
             ruta = mago.ruta;
-            finalJuego = mago.finalJuego;
-            guardianes = mago.guardianes;
+//            finalJuego = mago.finalJuego;
+//            guardianes = mago.guardianes;
 
         } else if (opcion == 2) {        
 
@@ -154,8 +154,8 @@ public class proyectoAventura {
             mana = caballero.mana;
 
             ruta = caballero.ruta;
-            finalJuego = caballero.finalJuego;
-            guardianes = caballero.guardianes;
+//            finalJuego = caballero.finalJuego;
+//            guardianes = caballero.guardianes;
 
         } else {
 
@@ -169,8 +169,8 @@ public class proyectoAventura {
             mana = nigromante.mana;
 
             ruta = nigromante.ruta;
-            finalJuego = nigromante.finalJuego;
-            guardianes = nigromante.guardianes;
+//            finalJuego = nigromante.finalJuego;
+//            guardianes = nigromante.guardianes;
         }
 
         // MOSTRAR RUTA
