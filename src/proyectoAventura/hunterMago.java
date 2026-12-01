@@ -38,8 +38,10 @@ public class hunterMago {
 		// ###############################################################################################################################
 
 		Scanner sc = new Scanner(System.in);
-
-		int runaCorrecta = 3;
+		Random rd =new Random();
+		
+		
+		int runaCorrecta = rd.nextInt(1,5);
 		int intentos = 2;
 		int respuesta = 0;
 
