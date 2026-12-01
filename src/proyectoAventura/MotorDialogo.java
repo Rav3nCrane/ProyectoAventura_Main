@@ -21,10 +21,11 @@ public class MotorDialogo {
 					}
 				}
 				System.out.print(txt.charAt(i));
-				Thread.sleep(rd.nextInt(5));
+				Thread.sleep(rd.nextInt(20));
 			} catch (Exception e) {
 				// TODO: handle exception
 			}
 		}
+		String siguienteDialogo = sc.nextLine();
 	}
 }

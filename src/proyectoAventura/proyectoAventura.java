@@ -1,4 +1,5 @@
 package proyectoAventura;
+
 import proyectoAventura.guardianes.caballero.ReinaJuramento;
 import proyectoAventura.guardianes.caballero.ColosoPenitente;
 import proyectoAventura.guardianes.caballero.MariscalSangriento;
@@ -153,6 +154,7 @@ public class proyectoAventura {
 			defensa = mago.defensa;
 			velocidad = mago.velocidad;
 			mana = mago.mana;
+			estamina = mago.estamina;
 
 			ruta = mago.ruta;
 //            finalJuego = mago.finalJuego;
@@ -184,6 +186,7 @@ public class proyectoAventura {
 			defensa = nigromante.defensa;
 			velocidad = nigromante.velocidad;
 			mana = nigromante.mana;
+			estamina = nigromante.estamina;
 
 			ruta = nigromante.ruta;
 //            finalJuego = nigromante.finalJuego;
@@ -209,7 +212,7 @@ public class proyectoAventura {
 				+ "Sin embargo, algo salió mal. "
 				+ "La campana del pueblo comenzó a sonar por sí sola, el cielo se oscureció y una niebla negra cubrió las "
 				+ "calles. Las almas quedaron atrapadas entre ambos mundos y los habitantes que todavía permanecían "
-				+ "vivos desaparecieron sin dejar rastro. " + "\nLA NOCHE DEL ÚLTIMO REPIQUE\n "
+				+ "vivos desaparecieron sin dejar rastro. " + "\nLA NOCHE DEL ÚLTIMO REPIQUE\n"
 				+ "Aquella noche pasó a conocerse como La Noche del Último Repique. Desde entonces, Valdoria permanece "
 				+ "aislada del resto del reino. Sus edificios están destruidos, los caminos han desaparecido bajo la vegetación "
 				+ "y las almas de sus antiguos habitantes continúan vagando por sus calles. "
@@ -225,85 +228,92 @@ public class proyectoAventura {
 
 		// Diferentes rutas
 		if (ruta.equals(caballero.ruta)) {
-			System.out.println("Ruta del Juramento");
-			
-			// ######################################################################## ESCENA 1. EL REGRESO A VALDORIA ########################################################################
+
+			// Establece las estadísticas del cazador
+
+			DatosCompartidos.vidaHunter = vida;
+			DatosCompartidos.ataqueFisicoHunter = ataqueFisico;
+			DatosCompartidos.poderMagicoHunter = poderMagico;
+			DatosCompartidos.defensaHunter = defensa;
+			DatosCompartidos.velocidadHunter = velocidad;
+			DatosCompartidos.manaHunter = mana;
+			DatosCompartidos.estaminaHunter = estamina;
+
+			// ########################################################################
+			// ESCENA 1. EL REGRESO A VALDORIA
+			// ########################################################################
 
 			DatosCompartidos.dialogoActual = "### ESCENA 1. EL REGRESO A VALDORIA\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[La pantalla aparece completamente negra. Se escucha el sonido del viento y el choque lejano de unas espadas. Poco a poco aparece Valdoria, cubierta por una espesa niebla. Sus murallas están destruidas y las calles permanecen abandonadas.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Sir Aldric Draken avanza lentamente por el camino. Lleva su espada y una armadura marcada por antiguas batallas.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
-			        + "Así que este es el lugar donde terminó todo... Valdoria.\r\n"
-			        + "";
+					+ "Así que este es el lugar donde terminó todo... Valdoria.\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
-			        + "Las historias hablaban de un ritual que condenó a sus habitantes y de cuatro guardianes que permanecieron protegiendo el sello.\r\n"
-			        + "";
+					+ "Las historias hablaban de un ritual que condenó a sus habitantes y de cuatro guardianes que permanecieron protegiendo el sello.\r\n"
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Aldric observa una antigua inscripción grabada sobre una piedra. En ella aparece el símbolo de un juramento.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
-			        + "No sé qué ocurrió realmente aquí, pero no permitiré que esas almas continúen atrapadas.\r\n"
-			        + "";
+					+ "No sé qué ocurrió realmente aquí, pero no permitiré que esas almas continúen atrapadas.\r\n"
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Un sonido metálico resuena desde las murallas. Una figura armada aparece entre la niebla.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
-
-			// ######################################################################## ESCENA 2. PRIMER GUARDIÁN: EL VIGILANTE DE HIERRO ########################################################################
+			// ########################################################################
+			// ESCENA 2. PRIMER GUARDIÁN: EL VIGILANTE DE HIERRO
+			// ########################################################################
 
 			DatosCompartidos.dialogoActual = "### ESCENA 2. PRIMER GUARDIÁN: EL VIGILANTE DE HIERRO\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Aldric llega a la entrada de la antigua fortaleza. Una enorme puerta de hierro bloquea el paso. Frente a ella aparece Garrick, el antiguo capitán de la guardia, cubierto por una armadura oscura y oxidada.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Garrick:**  \r\n"
-			        + "¡Alto! Nadie puede cruzar estas puertas. La fortaleza debe permanecer protegida.\r\n"
-			        + "";
+					+ "¡Alto! Nadie puede cruzar estas puertas. La fortaleza debe permanecer protegida.\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
-			        + "Garrick, Capitán de la Guardia. He venido a liberar las almas atrapadas en Valdoria.\r\n"
-			        + "";
+					+ "Garrick, Capitán de la Guardia. He venido a liberar las almas atrapadas en Valdoria.\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Garrick:**  \r\n"
-			        + "Mi deber es proteger esta fortaleza. Mientras siga en pie, nadie atravesará sus puertas.\r\n"
-			        + "";
+					+ "Mi deber es proteger esta fortaleza. Mientras siga en pie, nadie atravesará sus puertas.\r\n"
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
-			        + "Tu deber terminó hace mucho tiempo. Valdoria ya no necesita que la protejas.\r\n"
-			        + "";
+					+ "Tu deber terminó hace mucho tiempo. Valdoria ya no necesita que la protejas.\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Garrick:**  \r\n"
-			        + "¡Entonces tendrás que derrotarme para demostrarlo!\r\n"
-			        + "";
+					+ "¡Entonces tendrás que derrotarme para demostrarlo!\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Comienza combate con el guardián: El Vigilante de Hierro – Garrick, Capitán de la Guardia]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Garrick utiliza golpes pesados con su espada, embestidas con el escudo y ataques que cubren una gran parte de la arena. Aldric debe aprovechar los momentos en los que Garrick queda expuesto después de sus ataques para contraatacar.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.vidaGuardian = VigilanteHierro.vida;
@@ -316,153 +326,143 @@ public class proyectoAventura {
 
 			spar.combate();
 
-			if (MotorCombate.combate()) {
+			if (DatosCompartidos.combateGanado) {
 
-			    // Combate ganado
+				// Combate ganado
 
-			    DatosCompartidos.dialogoActual = "[Garrick cae de rodillas. Su espada golpea el suelo y la armadura comienza a abrirse lentamente.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Garrick cae de rodillas. Su espada golpea el suelo y la armadura comienza a abrirse lentamente.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Garrick:**  \r\n"
-			            + "Mi guardia... Por fin ha terminado.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Garrick:**  \r\n" + "Mi guardia... Por fin ha terminado.\r\n" + "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
-			            + "Ya no tienes que seguir luchando. Puedes descansar.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
+						+ "Ya no tienes que seguir luchando. Puedes descansar.\r\n" + "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "[Garrick desaparece lentamente. Una luz emerge de su armadura y se une al primer fragmento del sello.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Garrick desaparece lentamente. Una luz emerge de su armadura y se une al primer fragmento del sello.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
-			            + "Un soldado que continuó cumpliendo sus órdenes incluso después de su muerte... Esto es lo que la maldición hizo con vosotros.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
+						+ "Un soldado que continuó cumpliendo sus órdenes incluso después de su muerte... Esto es lo que la maldición hizo con vosotros.\r\n"
+						+ "";
+				msg.dialogo();
 
 			} else {
 
-			    // Combate perdido. Final malo.
+				// Combate perdido. Final malo.
 
-			    DatosCompartidos.dialogoActual = "[Aldric cae derrotado frente a Garrick. Su espada se desliza por el suelo mientras la puerta de la fortaleza vuelve a cerrarse.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Aldric cae derrotado frente a Garrick. Su espada se desliza por el suelo mientras la puerta de la fortaleza vuelve a cerrarse.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "[Se activa el final malo: El último defensor.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Se activa el final malo: El último defensor.]\r\n" + "";
+				msg.dialogo();
 
-			    System.err.println("Aldric es derrotado...");
-			    return;
+				System.err.println("Aldric es derrotado...");
+				return;
 			}
 
+			DatosCompartidos.combateGanado = false;
 
-			// ######################################################################## ESCENA 3. EL DUELO DE ESPADAS ########################################################################
+			// ########################################################################
+			// ESCENA 3. EL DUELO DE ESPADAS
+			// ########################################################################
 
 			DatosCompartidos.dialogoActual = "### ESCENA 3. EL DUELO DE ESPADAS\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Tras atravesar la fortaleza, Aldric llega a un patio de entrenamiento. En el centro hay varias armas clavadas en el suelo y tres figuras de madera colocadas frente a él.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
-			        + "Un antiguo campo de entrenamiento. Parece que alguien quería poner a prueba las habilidades de los soldados.\r\n"
-			        + "";
+					+ "Un antiguo campo de entrenamiento. Parece que alguien quería poner a prueba las habilidades de los soldados.\r\n"
+					+ "";
 			msg.dialogo();
 
-			DatosCompartidos.dialogoActual = "[Una voz resuena desde las paredes del patio.]\r\n"
-			        + "";
+			DatosCompartidos.dialogoActual = "[Una voz resuena desde las paredes del patio.]\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Voz desconocida:**  \r\n"
-			        + "Un verdadero caballero no depende únicamente de su fuerza. También debe saber cuándo atacar.\r\n"
-			        + "";
+					+ "Un verdadero caballero no depende únicamente de su fuerza. También debe saber cuándo atacar.\r\n"
+					+ "";
 			msg.dialogo();
 
-			DatosCompartidos.dialogoActual = "[Comienza Minijuego 1 - Duelo de Espadas - Ruta del Caballero]\r\n"
-			        + "";
+			DatosCompartidos.dialogoActual = "[Comienza Minijuego 1 - Duelo de Espadas - Ruta del Caballero]\r\n" + "";
 			msg.dialogo();
 
 			hunterCaballero.Minijuego1Caballero();
 
 			if (DatosCompartidos.minijuegoGanado) {
 
-			    // Minijuego ganado
+				// Minijuego ganado
 
-			    DatosCompartidos.dialogoActual = "[Las figuras de entrenamiento se desploman y una puerta lateral se abre.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Las figuras de entrenamiento se desploman y una puerta lateral se abre.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
-			            + "La técnica sigue siendo tan importante como la fuerza. Todavía recuerdo las lecciones de mi entrenamiento.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
+						+ "La técnica sigue siendo tan importante como la fuerza. Todavía recuerdo las lecciones de mi entrenamiento.\r\n"
+						+ "";
+				msg.dialogo();
 
 			} else {
 
-			    // Minijuego perdido
+				// Minijuego perdido
 
-			    DatosCompartidos.dialogoActual = "[Las figuras permanecen en pie y el mecanismo se bloquea. Una puerta secundaria se abre lentamente.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Las figuras permanecen en pie y el mecanismo se bloquea. Una puerta secundaria se abre lentamente.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
-			            + "No ha sido mi mejor combate, pero no dejaré que esto me detenga.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
+						+ "No ha sido mi mejor combate, pero no dejaré que esto me detenga.\r\n" + "";
+				msg.dialogo();
 			}
 
-			DatosCompartidos.minijuegoGanado = false;
-
-
-			// ######################################################################## ESCENA 4. SEGUNDO GUARDIÁN: EL MARISCAL SANGRIENTO ########################################################################
+			// ########################################################################
+			// ESCENA 4. SEGUNDO GUARDIÁN: EL MARISCAL SANGRIENTO
+			// ########################################################################
 
 			DatosCompartidos.dialogoActual = "### ESCENA 4. SEGUNDO GUARDIÁN: EL MARISCAL SANGRIENTO\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Aldric llega a una enorme plaza llena de armas rotas, estandartes desgarrados y restos de antiguas barricadas. En el centro aparece Roderic, el antiguo general de las milicias. Su armadura está cubierta de manchas oscuras y sostiene una enorme espada.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Roderic:**  \r\n"
-			        + "¡La batalla continúa! ¡Todos los soldados deben mantener sus posiciones!\r\n"
-			        + "";
+					+ "¡La batalla continúa! ¡Todos los soldados deben mantener sus posiciones!\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
-			        + "Roderic, General de las Milicias. La guerra terminó. No queda nadie a quien dirigir.\r\n"
-			        + "";
+					+ "Roderic, General de las Milicias. La guerra terminó. No queda nadie a quien dirigir.\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Roderic:**  \r\n"
-			        + "¡No hemos perdido! ¡Mis soldados siguen aquí! ¡Todavía podemos defender Valdoria!\r\n"
-			        + "";
+					+ "¡No hemos perdido! ¡Mis soldados siguen aquí! ¡Todavía podemos defender Valdoria!\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
-			        + "Tus soldados llevan siglos muertos. No puedes seguir condenándolos a luchar.\r\n"
-			        + "";
+					+ "Tus soldados llevan siglos muertos. No puedes seguir condenándolos a luchar.\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Roderic:**  \r\n"
-			        + "¡Mientras yo siga en pie, ningún enemigo conquistará esta plaza!\r\n"
-			        + "";
+					+ "¡Mientras yo siga en pie, ningún enemigo conquistará esta plaza!\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Roderic levanta su espada y golpea el suelo. Una onda de energía recorre toda la plaza.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Comienza combate con el guardián: El Mariscal Sangriento – Roderic, General de las Milicias]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Roderic utiliza ataques de gran alcance, golpes verticales y embestidas. Durante el combate invoca soldados espectrales que atacan a Aldric y refuerzan sus defensas. Aldric debe abrirse paso entre ellos y atacar al general cuando termine sus movimientos más pesados.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.vidaGuardian = MariscalSangriento.vida;
@@ -475,161 +475,150 @@ public class proyectoAventura {
 
 			spar.combate();
 
-			if (MotorCombate.combate()) {
+			if (DatosCompartidos.combateGanado) {
 
-			    // Combate ganado
+				// Combate ganado
 
-			    DatosCompartidos.dialogoActual = "[Roderic cae sobre una rodilla. Los soldados espectrales dejan de luchar y sus armas se desvanecen.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Roderic cae sobre una rodilla. Los soldados espectrales dejan de luchar y sus armas se desvanecen.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Roderic:**  \r\n"
-			            + "¿La batalla... ha terminado?\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Roderic:**  \r\n" + "¿La batalla... ha terminado?\r\n" + "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
-			            + "Sí. Ya no tienes que enviar a nadie a morir por esta ciudad.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
+						+ "Sí. Ya no tienes que enviar a nadie a morir por esta ciudad.\r\n" + "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Roderic:**  \r\n"
-			            + "Entonces... que mis soldados puedan descansar.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Roderic:**  \r\n"
+						+ "Entonces... que mis soldados puedan descansar.\r\n" + "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "[Roderic desaparece. Una luz emerge de su espada y se une al segundo fragmento del sello.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Roderic desaparece. Una luz emerge de su espada y se une al segundo fragmento del sello.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "[Aldric contempla los estandartes destruidos y recuerda a los soldados que lucharon bajo su mando.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Aldric contempla los estandartes destruidos y recuerda a los soldados que lucharon bajo su mando.]\r\n"
+						+ "";
+				msg.dialogo();
 
 			} else {
 
-			    // Combate perdido. Final malo.
+				// Combate perdido. Final malo.
 
-			    DatosCompartidos.dialogoActual = "[Aldric cae derrotado en la plaza. Roderic levanta su espada mientras los soldados espectrales vuelven a formar filas.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Aldric cae derrotado en la plaza. Roderic levanta su espada mientras los soldados espectrales vuelven a formar filas.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "[Se activa el final malo: El último defensor.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Se activa el final malo: El último defensor.]\r\n" + "";
+				msg.dialogo();
 
-			    System.err.println("Aldric es derrotado...");
-			    return;
+				System.err.println("Aldric es derrotado...");
+				return;
 			}
 
+			DatosCompartidos.combateGanado = false;
 
-			// ######################################################################## ESCENA 5. LA PRUEBA DEL ARQUERO ########################################################################
+			// ########################################################################
+			// ESCENA 5. LA PRUEBA DEL ARQUERO
+			// ########################################################################
 
 			DatosCompartidos.dialogoActual = "### ESCENA 5. LA PRUEBA DEL ARQUERO\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Aldric abandona la plaza y llega a una antigua galería de tiro. Al fondo aparecen varios blancos colocados a distintas distancias. Sobre una mesa hay un arco y varias flechas.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
-			        + "Los soldados practicaban aquí su puntería. Parece que el mecanismo todavía funciona.\r\n"
-			        + "";
+					+ "Los soldados practicaban aquí su puntería. Parece que el mecanismo todavía funciona.\r\n" + "";
 			msg.dialogo();
 
-			DatosCompartidos.dialogoActual = "[Una inscripción aparece sobre los blancos.]\r\n"
-			        + "";
+			DatosCompartidos.dialogoActual = "[Una inscripción aparece sobre los blancos.]\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Inscripción:**  \r\n"
-			        + "Tres disparos. Tres oportunidades para demostrar tu precisión.\r\n"
-			        + "";
+					+ "Tres disparos. Tres oportunidades para demostrar tu precisión.\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Comienza Minijuego 2 - La Prueba del Arquero - Ruta del Caballero]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			hunterCaballero.Minijuego2Caballero();
 
 			if (DatosCompartidos.minijuegoGanado) {
 
-			    // Minijuego ganado
+				// Minijuego ganado
 
-			    DatosCompartidos.dialogoActual = "[Los blancos reciben los impactos y el mecanismo libera una llave que cae sobre la mesa.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Los blancos reciben los impactos y el mecanismo libera una llave que cae sobre la mesa.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
-			            + "La precisión requiere paciencia. No siempre gana quien golpea más fuerte.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
+						+ "La precisión requiere paciencia. No siempre gana quien golpea más fuerte.\r\n" + "";
+				msg.dialogo();
 
 			} else {
 
-			    // Minijuego perdido
+				// Minijuego perdido
 
-			    DatosCompartidos.dialogoActual = "[Los blancos permanecen intactos y el mecanismo se detiene. Una pequeña abertura permite continuar por otro camino.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Los blancos permanecen intactos y el mecanismo se detiene. Una pequeña abertura permite continuar por otro camino.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
-			            + "No soy un arquero, pero todavía puedo seguir adelante.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
+						+ "No soy un arquero, pero todavía puedo seguir adelante.\r\n" + "";
+				msg.dialogo();
 			}
 
 			DatosCompartidos.minijuegoGanado = false;
 
-
-			// ######################################################################## ESCENA 6. TERCER GUARDIÁN: EL COLOSO PENITENTE ########################################################################
+			// ########################################################################
+			// ESCENA 6. TERCER GUARDIÁN: EL COLOSO PENITENTE
+			// ########################################################################
 
 			DatosCompartidos.dialogoActual = "### ESCENA 6. TERCER GUARDIÁN: EL COLOSO PENITENTE\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Aldric llega hasta las ruinas de un antiguo monasterio. Las columnas están destruidas y el suelo está cubierto de símbolos religiosos. En el centro de la sala se encuentra una enorme figura arrodillada, cubierta por una armadura de piedra y cadenas.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[La figura levanta lentamente la cabeza. Es Halden, el antiguo guardián del monasterio.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Halden:**  \r\n"
-			        + "Debo permanecer aquí... Debo cumplir mi penitencia...\r\n"
-			        + "";
+					+ "Debo permanecer aquí... Debo cumplir mi penitencia...\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
-			        + "Halden, Guardián del Monasterio. ¿Qué pecado sigues intentando expiar?\r\n"
-			        + "";
+					+ "Halden, Guardián del Monasterio. ¿Qué pecado sigues intentando expiar?\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Halden:**  \r\n"
-			        + "No pude proteger a los habitantes. No pude impedir que el ritual los condenara.\r\n"
-			        + "";
+					+ "No pude proteger a los habitantes. No pude impedir que el ritual los condenara.\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
-			        + "No puedes cambiar lo que ocurrió castigándote eternamente.\r\n"
-			        + "";
+					+ "No puedes cambiar lo que ocurrió castigándote eternamente.\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Halden:**  \r\n"
-			        + "¡Mi penitencia no terminará mientras quede una sola alma atrapada!\r\n"
-			        + "";
+					+ "¡Mi penitencia no terminará mientras quede una sola alma atrapada!\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Halden se levanta. Las cadenas que rodean su cuerpo se rompen y el suelo tiembla bajo sus pies.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Comienza combate con el guardián: El Coloso Penitente – Halden, Guardián del Monasterio]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Halden utiliza golpes capaces de agrietar el suelo, embestidas con su enorme cuerpo y ataques con las cadenas que lleva alrededor de sus brazos. Aldric debe esquivar sus movimientos más lentos y aprovechar los momentos en los que el coloso queda arrodillado para atacar.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.vidaGuardian = ColosoPenitente.vida;
@@ -642,294 +631,280 @@ public class proyectoAventura {
 
 			spar.combate();
 
-			if (MotorCombate.combate()) {
+			if (DatosCompartidos.combateGanado) {
 
-			    // Combate ganado
+				// Combate ganado
 
-			    DatosCompartidos.dialogoActual = "[Halden cae de rodillas. Las cadenas que cubren su cuerpo se rompen y la armadura de piedra comienza a deshacerse.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Halden cae de rodillas. Las cadenas que cubren su cuerpo se rompen y la armadura de piedra comienza a deshacerse.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Halden:**  \r\n"
-			            + "¿He... cumplido finalmente mi penitencia?\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Halden:**  \r\n" + "¿He... cumplido finalmente mi penitencia?\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
-			            + "No tienes que seguir sufriendo. La culpa no devolverá a los que perdiste.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
+						+ "No tienes que seguir sufriendo. La culpa no devolverá a los que perdiste.\r\n" + "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Halden:**  \r\n"
-			            + "Entonces... que mis últimas fuerzas sirvan para liberarlos.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Halden:**  \r\n"
+						+ "Entonces... que mis últimas fuerzas sirvan para liberarlos.\r\n" + "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "[Halden desaparece. Una luz emerge de sus cadenas y se une al tercer fragmento del sello.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Halden desaparece. Una luz emerge de sus cadenas y se une al tercer fragmento del sello.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "[Aldric recoge el fragmento y observa los símbolos del monasterio.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Aldric recoge el fragmento y observa los símbolos del monasterio.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
-			            + "Incluso quienes intentaron proteger Valdoria terminaron siendo prisioneros de su propia culpa.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
+						+ "Incluso quienes intentaron proteger Valdoria terminaron siendo prisioneros de su propia culpa.\r\n"
+						+ "";
+				msg.dialogo();
 
 			} else {
 
-			    // Combate perdido. Final malo.
+				// Combate perdido. Final malo.
 
-			    DatosCompartidos.dialogoActual = "[Aldric cae derrotado ante el Coloso Penitente. Las cadenas vuelven a rodear la sala y Halden regresa a su posición de penitencia.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Aldric cae derrotado ante el Coloso Penitente. Las cadenas vuelven a rodear la sala y Halden regresa a su posición de penitencia.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "[Se activa el final malo: El último defensor.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Se activa el final malo: El último defensor.]\r\n" + "";
+				msg.dialogo();
 
-			    System.err.println("Aldric es derrotado...");
-			    return;
+				System.err.println("Aldric es derrotado...");
+				return;
 			}
 
+			DatosCompartidos.combateGanado = false;
 
-			// ######################################################################## ESCENA 7. LA DEFENSA DE LA MURALLA ########################################################################
+			// ########################################################################
+			// ESCENA 7. LA DEFENSA DE LA MURALLA
+			// ########################################################################
 
 			DatosCompartidos.dialogoActual = "### ESCENA 7. LA DEFENSA DE LA MURALLA\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Aldric abandona el monasterio y llega a una antigua muralla defensiva. Tres puertas de madera y hierro permanecen en pie. Desde el exterior se escuchan golpes y pasos de soldados.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
-			        + "Una última defensa. Los mecanismos siguen preparados para resistir un asedio.\r\n"
-			        + "";
+					+ "Una última defensa. Los mecanismos siguen preparados para resistir un asedio.\r\n" + "";
 			msg.dialogo();
 
-			DatosCompartidos.dialogoActual = "[Una voz surge desde una de las torres.]\r\n"
-			        + "";
+			DatosCompartidos.dialogoActual = "[Una voz surge desde una de las torres.]\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Voz de la muralla:**  \r\n"
-			        + "Tres puertas serán atacadas. Solo quien sepa defenderlas podrá continuar.\r\n"
-			        + "";
+					+ "Tres puertas serán atacadas. Solo quien sepa defenderlas podrá continuar.\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Comienza Minijuego 3 - La Defensa de la Muralla - Ruta del Caballero]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			hunterCaballero.Minijuego3Caballero();
 
 			if (DatosCompartidos.minijuegoGanado) {
 
-			    // Minijuego ganado
+				// Minijuego ganado
 
-			    DatosCompartidos.dialogoActual = "[Las puertas resisten los ataques y los mecanismos defensivos se activan. Una de las puertas se abre para permitir el paso de Aldric.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Las puertas resisten los ataques y los mecanismos defensivos se activan. Una de las puertas se abre para permitir el paso de Aldric.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
-			            + "Una defensa bien organizada puede resistir incluso cuando parece que todo está perdido.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
+						+ "Una defensa bien organizada puede resistir incluso cuando parece que todo está perdido.\r\n"
+						+ "";
+				msg.dialogo();
 
 			} else {
 
-			    // Minijuego perdido
+				// Minijuego perdido
 
-			    DatosCompartidos.dialogoActual = "[Una de las puertas cede ante los golpes. El mecanismo deja de funcionar, pero Aldric consigue atravesar una abertura lateral.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Una de las puertas cede ante los golpes. El mecanismo deja de funcionar, pero Aldric consigue atravesar una abertura lateral.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
-			            + "La muralla no ha resistido, pero todavía puedo continuar.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
+						+ "La muralla no ha resistido, pero todavía puedo continuar.\r\n" + "";
+				msg.dialogo();
 			}
 
 			DatosCompartidos.minijuegoGanado = false;
 
-
-			// ######################################################################## ESCENA 8. EL PUENTE DE LAS TRAMPAS ########################################################################
+			// ########################################################################
+			// ESCENA 8. EL PUENTE DE LAS TRAMPAS
+			// ########################################################################
 
 			DatosCompartidos.dialogoActual = "### ESCENA 8. EL PUENTE DE LAS TRAMPAS\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Aldric encuentra un puente de piedra que cruza un profundo abismo. Varias losas están agrietadas y algunas se encuentran cubiertas de símbolos.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
-			        + "Este puente parece estar protegido por algún tipo de mecanismo. Tendré que elegir bien dónde piso.\r\n"
-			        + "";
+					+ "Este puente parece estar protegido por algún tipo de mecanismo. Tendré que elegir bien dónde piso.\r\n"
+					+ "";
 			msg.dialogo();
 
-			DatosCompartidos.dialogoActual = "[Una inscripción aparece sobre la entrada del puente.]\r\n"
-			        + "";
+			DatosCompartidos.dialogoActual = "[Una inscripción aparece sobre la entrada del puente.]\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Inscripción:**  \r\n"
-			        + "Cinco pasos separan al caballero de su destino. Un error puede ser el último.\r\n"
-			        + "";
+					+ "Cinco pasos separan al caballero de su destino. Un error puede ser el último.\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Comienza Minijuego 4 - El Puente de las Trampas - Ruta del Caballero]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			hunterCaballero.Minijuego4Caballero();
 
 			if (DatosCompartidos.minijuegoGanado) {
 
-			    // Minijuego ganado
+				// Minijuego ganado
 
-			    DatosCompartidos.dialogoActual = "[Aldric alcanza el otro extremo del puente. Las trampas dejan de funcionar y las losas se estabilizan.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Aldric alcanza el otro extremo del puente. Las trampas dejan de funcionar y las losas se estabilizan.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
-			            + "La paciencia me ha permitido cruzar. No todo se resuelve con la espada.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
+						+ "La paciencia me ha permitido cruzar. No todo se resuelve con la espada.\r\n" + "";
+				msg.dialogo();
 
 			} else {
 
-			    // Minijuego perdido
+				// Minijuego perdido
 
-			    DatosCompartidos.dialogoActual = "[Una de las losas se rompe y Aldric cae parcialmente al vacío. Consigue agarrarse al borde y subir por una zona lateral del puente.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Una de las losas se rompe y Aldric cae parcialmente al vacío. Consigue agarrarse al borde y subir por una zona lateral del puente.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
-			            + "He estado cerca de caer... Tendré que tener más cuidado.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
+						+ "He estado cerca de caer... Tendré que tener más cuidado.\r\n" + "";
+				msg.dialogo();
 			}
 
 			DatosCompartidos.minijuegoGanado = false;
 
-
-			// ######################################################################## ESCENA 9. BUSCADOR DE TESOROS ########################################################################
+			// ########################################################################
+			// ESCENA 9. BUSCADOR DE TESOROS
+			// ########################################################################
 
 			DatosCompartidos.dialogoActual = "### ESCENA 9. BUSCADOR DE TESOROS\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Antes de llegar al último recinto, Aldric encuentra una cámara llena de cofres, piedras y antiguos objetos de la guardia. En el suelo hay varias marcas que indican dónde podrían estar escondidos algunos tesoros.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
-			        + "Parece que los antiguos soldados escondieron aquí parte de sus pertenencias.\r\n"
-			        + "";
+					+ "Parece que los antiguos soldados escondieron aquí parte de sus pertenencias.\r\n" + "";
 			msg.dialogo();
 
-			DatosCompartidos.dialogoActual = "[Una inscripción aparece sobre una losa de piedra.]\r\n"
-			        + "";
+			DatosCompartidos.dialogoActual = "[Una inscripción aparece sobre una losa de piedra.]\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Inscripción:**  \r\n"
-			        + "Encuentra los tesoros ocultos, pero ten cuidado con las trampas que protegen la cámara.\r\n"
-			        + "";
+					+ "Encuentra los tesoros ocultos, pero ten cuidado con las trampas que protegen la cámara.\r\n"
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Comienza Minijuego 5 - Buscador de Tesoros - Ruta del Caballero]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			hunterCaballero.Minijuego5Caballero();
 
 			if (DatosCompartidos.minijuegoGanado) {
 
-			    // Minijuego ganado
+				// Minijuego ganado
 
-			    DatosCompartidos.dialogoActual = "[Los cinco tesoros han sido encontrados. Una pequeña caja se abre y revela una antigua insignia de la guardia.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Los cinco tesoros han sido encontrados. Una pequeña caja se abre y revela una antigua insignia de la guardia.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
-			            + "Estos objetos pertenecieron a quienes defendieron Valdoria. No deberían permanecer olvidados aquí.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
+						+ "Estos objetos pertenecieron a quienes defendieron Valdoria. No deberían permanecer olvidados aquí.\r\n"
+						+ "";
+				msg.dialogo();
 
 			} else {
 
-			    // Minijuego perdido
+				// Minijuego perdido
 
-			    DatosCompartidos.dialogoActual = "[Las trampas se activan y la cámara comienza a cerrarse. Aldric consigue escapar antes de quedar atrapado.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Las trampas se activan y la cámara comienza a cerrarse. Aldric consigue escapar antes de quedar atrapado.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
-			            + "No he encontrado todos los tesoros, pero mi objetivo está más allá de esta cámara.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
+						+ "No he encontrado todos los tesoros, pero mi objetivo está más allá de esta cámara.\r\n" + "";
+				msg.dialogo();
 			}
 
 			DatosCompartidos.minijuegoGanado = false;
 
-
-			// ######################################################################## ESCENA 10. CUARTO GUARDIÁN: LA REINA DEL JURAMENTO ROTO ########################################################################
+			// ########################################################################
+			// ESCENA 10. CUARTO GUARDIÁN: LA REINA DEL JURAMENTO ROTO
+			// ########################################################################
 
 			DatosCompartidos.dialogoActual = "### ESCENA 10. CUARTO GUARDIÁN: LA REINA DEL JURAMENTO ROTO\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Aldric entra en el antiguo salón del trono. Las columnas están cubiertas de grietas y los estandartes reales cuelgan completamente desgarrados. Al fondo aparece Seraphine, la última soberana de Valdoria, sentada en su trono. Su armadura real está rota y sostiene una espada ceremonial.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Seraphine:**  \r\n"
-			        + "Has llegado demasiado lejos, caballero. Este lugar no pertenece a los vivos.\r\n"
-			        + "";
+					+ "Has llegado demasiado lejos, caballero. Este lugar no pertenece a los vivos.\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
-			        + "Seraphine, última soberana de Valdoria. He venido a liberar a tu pueblo.\r\n"
-			        + "";
+					+ "Seraphine, última soberana de Valdoria. He venido a liberar a tu pueblo.\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Seraphine:**  \r\n"
-			        + "Mi pueblo... Mi reino... Todo lo que juré proteger desapareció aquella noche.\r\n"
-			        + "";
+					+ "Mi pueblo... Mi reino... Todo lo que juré proteger desapareció aquella noche.\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
-			        + "El juramento que hiciste terminó convirtiéndose en una condena. No puedes seguir reteniendo a sus habitantes.\r\n"
-			        + "";
+					+ "El juramento que hiciste terminó convirtiéndose en una condena. No puedes seguir reteniendo a sus habitantes.\r\n"
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Seraphine:**  \r\n"
-			        + "¡Juramos permanecer juntos! ¡Nadie abandonaría Valdoria! ¡Ni siquiera la muerte rompería nuestro vínculo!\r\n"
-			        + "";
+					+ "¡Juramos permanecer juntos! ¡Nadie abandonaría Valdoria! ¡Ni siquiera la muerte rompería nuestro vínculo!\r\n"
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
-			        + "Un juramento debe proteger a quienes lo hacen, no condenarlos para siempre.\r\n"
-			        + "";
+					+ "Un juramento debe proteger a quienes lo hacen, no condenarlos para siempre.\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Seraphine:**  \r\n"
-			        + "Entonces tendrás que romper mi juramento por la fuerza.\r\n"
-			        + "";
+					+ "Entonces tendrás que romper mi juramento por la fuerza.\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Seraphine se levanta del trono. Su espada comienza a brillar y una energía oscura recorre el salón.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Comienza combate con el guardián: La Reina del Juramento Roto – Seraphine, la Última Soberana]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Seraphine utiliza ataques rápidos con su espada, ondas de energía y golpes que cubren gran parte del salón. Durante el combate crea copias espectrales de antiguos soldados y utiliza su poder para protegerse. Aldric debe resistir sus ataques y aprovechar los momentos en los que la reina queda expuesta.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[En la última fase, Seraphine concentra toda su energía en su espada. El salón comienza a iluminarse y las almas atrapadas aparecen alrededor del trono.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.vidaGuardian = ReinaJuramento.vida;
@@ -942,129 +917,113 @@ public class proyectoAventura {
 
 			spar.combate();
 
-			if (MotorCombate.combate()) {
+			if (DatosCompartidos.combateGanado) {
 
-			    // Combate ganado
+				// Combate ganado
 
-			    DatosCompartidos.dialogoActual = "[Seraphine cae lentamente frente al trono. Su espada ceremonial golpea el suelo y la energía que rodeaba el salón comienza a desaparecer.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Seraphine cae lentamente frente al trono. Su espada ceremonial golpea el suelo y la energía que rodeaba el salón comienza a desaparecer.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Seraphine:**  \r\n"
-			            + "Mi reino... ¿Qué será de él ahora?\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Seraphine:**  \r\n" + "Mi reino... ¿Qué será de él ahora?\r\n" + "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
-			            + "Su gente podrá descansar. Tu reino no tiene que permanecer atrapado en esta noche para siempre.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
+						+ "Su gente podrá descansar. Tu reino no tiene que permanecer atrapado en esta noche para siempre.\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Seraphine:**  \r\n"
-			            + "Entonces... que mi último juramento sea liberar a quienes no pudieron marcharse.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Seraphine:**  \r\n"
+						+ "Entonces... que mi último juramento sea liberar a quienes no pudieron marcharse.\r\n" + "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "[Seraphine desaparece. El cuarto fragmento del sello emerge de su espada y se une a los otros tres.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Seraphine desaparece. El cuarto fragmento del sello emerge de su espada y se une a los otros tres.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "[Los cuatro fragmentos comienzan a flotar alrededor de Aldric. Detrás del trono aparece una puerta que conduce a la cámara del Umbral.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Los cuatro fragmentos comienzan a flotar alrededor de Aldric. Detrás del trono aparece una puerta que conduce a la cámara del Umbral.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
-			            + "Los guardianes han caído. Ahora solo queda liberar a las almas que siguen atrapadas.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
+						+ "Los guardianes han caído. Ahora solo queda liberar a las almas que siguen atrapadas.\r\n"
+						+ "";
+				msg.dialogo();
 
 			} else {
 
-			    // Combate perdido. Final malo.
+				// Combate perdido. Final malo.
 
-			    DatosCompartidos.dialogoActual = "[Aldric cae derrotado ante Seraphine. La reina vuelve a sentarse en su trono mientras las almas regresan a la oscuridad.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Aldric cae derrotado ante Seraphine. La reina vuelve a sentarse en su trono mientras las almas regresan a la oscuridad.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "[Se activa el final malo: El último defensor.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Se activa el final malo: El último defensor.]\r\n" + "";
+				msg.dialogo();
 
-			    System.err.println("Aldric es derrotado...");
-			    return;
+				System.err.println("Aldric es derrotado...");
+				return;
 			}
 
+			DatosCompartidos.combateGanado = false;
 
-			// ######################################################################## FINAL BUENO. EL ÚLTIMO JURAMENTO ########################################################################
+			// ########################################################################
+			// FINAL BUENO. EL ÚLTIMO JURAMENTO
+			// ########################################################################
 
 			DatosCompartidos.dialogoActual = "### FINAL BUENO – EL ÚLTIMO JURAMENTO\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Aldric entra en la cámara del Umbral. En el centro de la estancia se encuentra una enorme estructura rodeada de cadenas y símbolos antiguos. Miles de pequeñas luces flotan alrededor de ella.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Aldric se acerca al Corazón del Umbral. Los cuatro fragmentos del sello comienzan a brillar y las cadenas que rodean la estructura se rompen una a una.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
-			        + "Todo este tiempo... Las almas de Valdoria han permanecido atrapadas aquí.\r\n"
-			        + "";
+					+ "Todo este tiempo... Las almas de Valdoria han permanecido atrapadas aquí.\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Las pequeñas luces comienzan a elevarse por la cámara. Algunas adoptan la forma de antiguos habitantes y otras se limitan a brillar en silencio.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
-			        + "Garrick, Roderic, Halden, Seraphine... Todos permanecisteis aquí cumpliendo un deber que ya había terminado.\r\n"
-			        + "";
+					+ "Garrick, Roderic, Halden, Seraphine... Todos permanecisteis aquí cumpliendo un deber que ya había terminado.\r\n"
+					+ "";
 			msg.dialogo();
 
-			DatosCompartidos.dialogoActual = "[Aldric levanta su espada y observa el Corazón del Umbral.]\r\n"
-			        + "";
+			DatosCompartidos.dialogoActual = "[Aldric levanta su espada y observa el Corazón del Umbral.]\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
-			        + "No puedo devolveros la vida, pero sí puedo romper las cadenas que os mantienen prisioneros.\r\n"
-			        + "";
+					+ "No puedo devolveros la vida, pero sí puedo romper las cadenas que os mantienen prisioneros.\r\n"
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Aldric clava su espada en el suelo. Una luz atraviesa toda la cámara y los símbolos del sello comienzan a desaparecer.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
-			DatosCompartidos.dialogoActual = "**Voz de las almas:**  \r\n"
-			        + "Por fin... Podemos descansar.\r\n"
-			        + "";
+			DatosCompartidos.dialogoActual = "**Voz de las almas:**  \r\n" + "Por fin... Podemos descansar.\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Aldric:**  \r\n"
-			        + "Mi último juramento será asegurarme de que nadie vuelva a sufrir esta condena.\r\n"
-			        + "";
+					+ "Mi último juramento será asegurarme de que nadie vuelva a sufrir esta condena.\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[El Corazón del Umbral se apaga lentamente. Las almas comienzan a ascender hacia el cielo mientras la niebla que cubría Valdoria desaparece.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Aldric permanece en silencio mientras contempla cómo las últimas luces abandonan la cámara.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**FIN – EL ÚLTIMO JURAMENTO**";
 			msg.dialogo();
-
-			// Establece las estadísticas del cazador
-
-			DatosCompartidos.vidaHunter = vida;
-			DatosCompartidos.ataqueFisicoHunter = ataqueFisico;
-			DatosCompartidos.poderMagicoHunter = poderMagico;
-			DatosCompartidos.defensaHunter = defensa;
-			DatosCompartidos.velocidadHunter = velocidad;
-			DatosCompartidos.manaHunter = mana;
-			DatosCompartidos.estaminaHunter = estamina;
 
 //			// Simulación de la selección de guardian: ReinaJuramento:
 //
@@ -1080,112 +1039,116 @@ public class proyectoAventura {
 
 			// COMIENZA EL GUIÓN
 		} else if (ruta.equals(mago.ruta)) {
-			System.out.println("Ruta Arcana");
-			
-			// ######################################################################## ESCENA 1. EL DESCUBRIMIENTO DE VALDORIA ########################################################################
+
+			// Establece las estadísticas del cazador
+
+			DatosCompartidos.vidaHunter = vida;
+			DatosCompartidos.ataqueFisicoHunter = ataqueFisico;
+			DatosCompartidos.poderMagicoHunter = poderMagico;
+			DatosCompartidos.defensaHunter = defensa;
+			DatosCompartidos.velocidadHunter = velocidad;
+			DatosCompartidos.manaHunter = mana;
+			DatosCompartidos.estaminaHunter = estamina;
+
+			// ########################################################################
+			// ESCENA 1. EL DESCUBRIMIENTO DE VALDORIA
+			// ########################################################################
 
 			DatosCompartidos.dialogoActual = "### ESCENA 1. EL DESCUBRIMIENTO DE VALDORIA\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[La pantalla aparece completamente negra. Se escucha el sonido de unas páginas pasando y el murmullo de una energía mágica. Poco a poco aparece un camino cubierto de niebla que conduce hasta las ruinas de Valdoria.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Edrian Velmor camina con un antiguo libro entre las manos. En sus páginas aparecen dibujos de símbolos arcanos y referencias al Umbral.]\r\n"
-			        + "";
+					+ "";
+			msg.dialogo();
+
+			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n" + "Valdoria... El lugar donde comenzó todo.\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			        + "Valdoria... El lugar donde comenzó todo.\r\n"
-			        + "";
-			msg.dialogo();
-
-			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			        + "La Academia prohibió continuar estas investigaciones, pero nunca consiguieron convencerme de que debían permanecer ocultas.\r\n"
-			        + "";
+					+ "La Academia prohibió continuar estas investigaciones, pero nunca consiguieron convencerme de que debían permanecer ocultas.\r\n"
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Edrian abre su libro y observa un dibujo del Corazón del Umbral.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			        + "Un ritual capaz de conservar las almas después de la muerte... Si los documentos son ciertos, podría tratarse del mayor descubrimiento mágico de la historia.\r\n"
-			        + "";
+					+ "Un ritual capaz de conservar las almas después de la muerte... Si los documentos son ciertos, podría tratarse del mayor descubrimiento mágico de la historia.\r\n"
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Una corriente de energía atraviesa las ruinas. A lo lejos aparece la silueta de una torre.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			        + "El observatorio. Allí comenzó la investigación sobre el Umbral.\r\n"
-			        + "";
+					+ "El observatorio. Allí comenzó la investigación sobre el Umbral.\r\n" + "";
 			msg.dialogo();
 
-			DatosCompartidos.dialogoActual = "[Edrian guarda su libro y se dirige hacia la torre.]\r\n"
-			        + "";
+			DatosCompartidos.dialogoActual = "[Edrian guarda su libro y se dirige hacia la torre.]\r\n" + "";
 			msg.dialogo();
 
-
-			// ######################################################################## ESCENA 2. EL ASTRÓLOGO DE CRISTAL ########################################################################
+			// ########################################################################
+			// ESCENA 2. EL ASTRÓLOGO DE CRISTAL
+			// ########################################################################
 
 			DatosCompartidos.dialogoActual = "### ESCENA 2. EL ASTRÓLOGO DE CRISTAL\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Edrian entra en el Observatorio Abandonado. El interior está lleno de telescopios destruidos, libros antiguos y cristales suspendidos en el aire. En el techo aparecen representaciones de constelaciones que parecen moverse.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Una figura humanoide formada por cristales y fragmentos de instrumentos astronómicos aparece frente a él. Sobre su cabeza flotan varios anillos mágicos.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Aurelion:**  \r\n"
-			        + "Otro investigador... Otro que viene buscando respuestas.\r\n"
-			        + "";
+					+ "Otro investigador... Otro que viene buscando respuestas.\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			        + "Aurelion, el Sabio de las Estrellas. Tus investigaciones aparecen mencionadas en los documentos de la Academia.\r\n"
-			        + "";
+					+ "Aurelion, el Sabio de las Estrellas. Tus investigaciones aparecen mencionadas en los documentos de la Academia.\r\n"
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Aurelion:**  \r\n"
-			        + "Estudié las estrellas, las dimensiones y las fuerzas que separan la vida de la muerte. Descubrí algo que ningún hombre debería haber encontrado.\r\n"
-			        + "";
+					+ "Estudié las estrellas, las dimensiones y las fuerzas que separan la vida de la muerte. Descubrí algo que ningún hombre debería haber encontrado.\r\n"
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			        + "El Umbral. Quiero conocer el ritual que desarrollaste.\r\n"
-			        + "";
+					+ "El Umbral. Quiero conocer el ritual que desarrollaste.\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Aurelion:**  \r\n"
-			        + "¿Conocerlo? ¿Acaso no comprendes que fue precisamente ese conocimiento lo que destruyó Valdoria?\r\n"
-			        + "";
+					+ "¿Conocerlo? ¿Acaso no comprendes que fue precisamente ese conocimiento lo que destruyó Valdoria?\r\n"
+					+ "";
 			msg.dialogo();
 
-			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			        + "No pienso marcharme sin descubrir la verdad.\r\n"
-			        + "";
+			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n" + "No pienso marcharme sin descubrir la verdad.\r\n"
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Aurelion:**  \r\n"
-			        + "Entonces demuestra que eres capaz de comprender lo que intentas controlar.\r\n"
-			        + "";
+					+ "Entonces demuestra que eres capaz de comprender lo que intentas controlar.\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Comienza combate con el guardián: El Astrólogo de Cristal – Aurelion, el Sabio de las Estrellas]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Aurelion utiliza rayos de energía, proyectiles mágicos y constelaciones que aparecen en el suelo. Edrian responde con proyectiles arcanos, lluvia de meteoros, escudos rúnicos y rayos dimensionales.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Durante la segunda fase, Aurelion crea varias copias cristalinas de sí mismo. Edrian debe identificar al original y evitar los ataques de las copias.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.vidaGuardian = AstrologoCristal.vida;
@@ -1198,182 +1161,168 @@ public class proyectoAventura {
 
 			spar.combate();
 
-			if (MotorCombate.combate()) {
+			if (DatosCompartidos.combateGanado) {
 
-			    // Combate ganado
+				// Combate ganado
 
-			    DatosCompartidos.dialogoActual = "[Aurelion cae de rodillas. Los cristales que forman su cuerpo comienzan a desprenderse y los anillos mágicos pierden su brillo.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Aurelion cae de rodillas. Los cristales que forman su cuerpo comienzan a desprenderse y los anillos mágicos pierden su brillo.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Aurelion:**  \r\n"
-			            + "Ahora lo comprendo... No has venido únicamente a estudiar mis investigaciones.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Aurelion:**  \r\n"
+						+ "Ahora lo comprendo... No has venido únicamente a estudiar mis investigaciones.\r\n" + "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			            + "Quiero saber qué ocurrió aquí. Necesito conocer el origen del ritual.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
+						+ "Quiero saber qué ocurrió aquí. Necesito conocer el origen del ritual.\r\n" + "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Aurelion:**  \r\n"
-			            + "Entonces mira... Esto fue lo que encontramos bajo Valdoria.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Aurelion:**  \r\n"
+						+ "Entonces mira... Esto fue lo que encontramos bajo Valdoria.\r\n" + "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "[Una esfera de cristal aparece frente a Edrian. En su interior se proyecta una visión del primer experimento del Umbral.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Una esfera de cristal aparece frente a Edrian. En su interior se proyecta una visión del primer experimento del Umbral.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Aurelion:**  \r\n"
-			            + "Creímos que podríamos conservar las almas y controlar su energía. Pero aquello que descubrimos era mucho más antiguo que nosotros.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Aurelion:**  \r\n"
+						+ "Creímos que podríamos conservar las almas y controlar su energía. Pero aquello que descubrimos era mucho más antiguo que nosotros.\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "[Aurelion desaparece. Edrian recoge el primer fragmento del sello y la memoria del inicio del ritual.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Aurelion desaparece. Edrian recoge el primer fragmento del sello y la memoria del inicio del ritual.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			            + "El Umbral no fue creado por los investigadores. Ellos simplemente encontraron algo que ya existía.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
+						+ "El Umbral no fue creado por los investigadores. Ellos simplemente encontraron algo que ya existía.\r\n"
+						+ "";
+				msg.dialogo();
 
 			} else {
 
-			    // Combate perdido. Final malo.
+				// Combate perdido. Final malo.
 
-			    DatosCompartidos.dialogoActual = "[Edrian es derrotado por Aurelion. Su cuerpo cae al suelo mientras los cristales del observatorio comienzan a brillar.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Edrian es derrotado por Aurelion. Su cuerpo cae al suelo mientras los cristales del observatorio comienzan a brillar.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "[Se activa el final malo: El último experimento.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Se activa el final malo: El último experimento.]\r\n" + "";
+				msg.dialogo();
 
-			    System.err.println("Edrian es derrotado...");
-			    return;
+				System.err.println("Edrian es derrotado...");
+				return;
 			}
 
+			DatosCompartidos.combateGanado = false;
 
-			// ######################################################################## ESCENA 3. LAS RUNAS OCULTAS ########################################################################
+			// ########################################################################
+			// ESCENA 3. LAS RUNAS OCULTAS
+			// ########################################################################
 
 			DatosCompartidos.dialogoActual = "### ESCENA 3. LAS RUNAS OCULTAS\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Tras abandonar el observatorio, Edrian encuentra una pequeña cámara de estudio. En el centro hay un altar cubierto de símbolos mágicos.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			        + "Estas runas parecen formar parte de un antiguo mecanismo de seguridad.\r\n"
-			        + "";
+					+ "Estas runas parecen formar parte de un antiguo mecanismo de seguridad.\r\n" + "";
 			msg.dialogo();
 
-			DatosCompartidos.dialogoActual = "[El altar se ilumina y aparecen cinco símbolos diferentes.]\r\n"
-			        + "";
+			DatosCompartidos.dialogoActual = "[El altar se ilumina y aparecen cinco símbolos diferentes.]\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Voz del altar:**  \r\n"
-			        + "El conocimiento no se entrega a quienes no son capaces de recordarlo.\r\n"
-			        + "";
+					+ "El conocimiento no se entrega a quienes no son capaces de recordarlo.\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			        + "Un mecanismo de memoria. Sencillo, aunque bastante antiguo.\r\n"
-			        + "";
+					+ "Un mecanismo de memoria. Sencillo, aunque bastante antiguo.\r\n" + "";
 			msg.dialogo();
 
-			DatosCompartidos.dialogoActual = "[Comienza Minijuego 1 - Las Runas Ocultas - Ruta del Mago]\r\n"
-			        + "";
+			DatosCompartidos.dialogoActual = "[Comienza Minijuego 1 - Las Runas Ocultas - Ruta del Mago]\r\n" + "";
 			msg.dialogo();
 
 			hunterMago.Minijuego1Mago();
 
 			if (DatosCompartidos.minijuegoGanado) {
 
-			    // Minijuego ganado
+				// Minijuego ganado
 
-			    DatosCompartidos.dialogoActual = "[La runa correcta comienza a brillar y el altar se abre. Una pequeña inscripción aparece en su interior.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[La runa correcta comienza a brillar y el altar se abre. Una pequeña inscripción aparece en su interior.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			            + "Interesante... El mecanismo reconoce la secuencia correcta. Estos símbolos pertenecen a los primeros estudios sobre el Umbral.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
+						+ "Interesante... El mecanismo reconoce la secuencia correcta. Estos símbolos pertenecen a los primeros estudios sobre el Umbral.\r\n"
+						+ "";
+				msg.dialogo();
 
 			} else {
 
-			    // Minijuego perdido
+				// Minijuego perdido
 
-			    DatosCompartidos.dialogoActual = "[El altar se apaga y las runas desaparecen.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[El altar se apaga y las runas desaparecen.]\r\n" + "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			            + "El mecanismo ha bloqueado el acceso. Tendré que continuar sin conocer lo que ocultaba.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
+						+ "El mecanismo ha bloqueado el acceso. Tendré que continuar sin conocer lo que ocultaba.\r\n"
+						+ "";
+				msg.dialogo();
 			}
 
 			DatosCompartidos.minijuegoGanado = false;
 
-
-			// ######################################################################## ESCENA 4. EL CAMPANARIO DE VALDORIA ########################################################################
+			// ########################################################################
+			// ESCENA 4. EL CAMPANARIO DE VALDORIA
+			// ########################################################################
 
 			DatosCompartidos.dialogoActual = "### ESCENA 4. EL CAMPANARIO DE VALDORIA\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Edrian llega al antiguo campanario. Una enorme campana oxidada cuelga de la torre. El suelo está cubierto de restos de madera y fragmentos de piedra.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Una figura alta y delgada aparece al fondo. Lleva telas negras, tiene los ojos cosidos y arrastra una enorme campana.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
-			DatosCompartidos.dialogoActual = "**Elvira:**  \r\n"
-			        + "La campana... Siempre debe sonar...\r\n"
-			        + "";
-			msg.dialogo();
-
-			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			        + "Elvira, la Campanera. Los documentos dicen que intentaste avisar a los habitantes antes de la catástrofe.\r\n"
-			        + "";
-			msg.dialogo();
-
-			DatosCompartidos.dialogoActual = "**Elvira:**  \r\n"
-			        + "¡Sonó demasiado tarde! ¡Nadie pudo escapar!\r\n"
-			        + "";
+			DatosCompartidos.dialogoActual = "**Elvira:**  \r\n" + "La campana... Siempre debe sonar...\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			        + "El sonido quedó unido al ritual. Tu campana se convirtió en parte del sello.\r\n"
-			        + "";
+					+ "Elvira, la Campanera. Los documentos dicen que intentaste avisar a los habitantes antes de la catástrofe.\r\n"
+					+ "";
 			msg.dialogo();
 
-			DatosCompartidos.dialogoActual = "**Elvira:**  \r\n"
-			        + "¡Debo seguir avisándolos! ¡Todavía tienen que salir!\r\n"
-			        + "";
+			DatosCompartidos.dialogoActual = "**Elvira:**  \r\n" + "¡Sonó demasiado tarde! ¡Nadie pudo escapar!\r\n"
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			        + "No queda nadie a quien avisar. La noche terminó hace siglos.\r\n"
-			        + "";
+					+ "El sonido quedó unido al ritual. Tu campana se convirtió en parte del sello.\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Elvira:**  \r\n"
-			        + "¡MIENTRAS PUEDA SONAR, NADIE OLVIDARÁ!\r\n"
-			        + "";
+					+ "¡Debo seguir avisándolos! ¡Todavía tienen que salir!\r\n" + "";
+			msg.dialogo();
+
+			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
+					+ "No queda nadie a quien avisar. La noche terminó hace siglos.\r\n" + "";
+			msg.dialogo();
+
+			DatosCompartidos.dialogoActual = "**Elvira:**  \r\n" + "¡MIENTRAS PUEDA SONAR, NADIE OLVIDARÁ!\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Comienza combate con el guardián: La Campanera Ciega – Elvira, la Campanera]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Elvira utiliza ondas sonoras que dañan a Edrian, golpes con la campana y explosiones que obligan a moverse continuamente. El mago debe aprovechar los momentos de silencio para atacar y evitar quedar atrapado en las ondas de sonido.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.vidaGuardian = CampaneraCiega.vida;
@@ -1386,256 +1335,236 @@ public class proyectoAventura {
 
 			spar.combate();
 
-			if (MotorCombate.combate()) {
+			if (DatosCompartidos.combateGanado) {
 
-			    // Combate ganado
+				// Combate ganado
 
-			    DatosCompartidos.dialogoActual = "[La campana cae al suelo con un último repique. Elvira permanece inmóvil y las telas que cubren su cuerpo comienzan a deshacerse.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[La campana cae al suelo con un último repique. Elvira permanece inmóvil y las telas que cubren su cuerpo comienzan a deshacerse.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Elvira:**  \r\n"
-			            + "¿Ya... no tengo que tocarla?\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Elvira:**  \r\n" + "¿Ya... no tengo que tocarla?\r\n" + "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			            + "No. Intentaste salvarlos, pero el ritual convirtió tu último aviso en una condena.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
+						+ "No. Intentaste salvarlos, pero el ritual convirtió tu último aviso en una condena.\r\n" + "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Elvira:**  \r\n"
-			            + "Entonces... que alguien recuerde que intenté advertirles.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Elvira:**  \r\n"
+						+ "Entonces... que alguien recuerde que intenté advertirles.\r\n" + "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "[Elvira desaparece. De la campana emerge una pequeña luz que se introduce en el segundo fragmento del sello.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Elvira desaparece. De la campana emerge una pequeña luz que se introduce en el segundo fragmento del sello.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "[Edrian recupera recuerdos de los últimos habitantes que intentaron escapar de Valdoria.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Edrian recupera recuerdos de los últimos habitantes que intentaron escapar de Valdoria.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			            + "La campana no fue la causa de la catástrofe. Fue una de las últimas señales de que algo iba terriblemente mal.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
+						+ "La campana no fue la causa de la catástrofe. Fue una de las últimas señales de que algo iba terriblemente mal.\r\n"
+						+ "";
+				msg.dialogo();
 
 			} else {
 
-			    // Combate perdido. Final malo.
+				// Combate perdido. Final malo.
 
-			    DatosCompartidos.dialogoActual = "[Edrian es derrotado por Elvira. La campana emite un último sonido que resuena por todo Valdoria.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Edrian es derrotado por Elvira. La campana emite un último sonido que resuena por todo Valdoria.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "[Se activa el final malo: El último experimento.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Se activa el final malo: El último experimento.]\r\n" + "";
+				msg.dialogo();
 
-			    System.err.println("Edrian es derrotado...");
-			    return;
+				System.err.println("Edrian es derrotado...");
+				return;
 			}
 
+			DatosCompartidos.combateGanado = false;
 
-			// ######################################################################## ESCENA 5. EL ACERTIJO DEL ESPÍRITU ########################################################################
+			// ########################################################################
+			// ESCENA 5. EL ACERTIJO DEL ESPÍRITU
+			// ########################################################################
 
 			DatosCompartidos.dialogoActual = "### ESCENA 5. EL ACERTIJO DEL ESPÍRITU\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Edrian abandona el campanario y llega a un pasillo subterráneo. Tres figuras espirituales aparecen frente a una puerta cerrada.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Espíritu:**  \r\n"
-			        + "Antes de continuar, debes responder a una pregunta.\r\n"
-			        + "";
+					+ "Antes de continuar, debes responder a una pregunta.\r\n" + "";
 			msg.dialogo();
 
-			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			        + "Un acertijo. Adelante.\r\n"
-			        + "";
+			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n" + "Un acertijo. Adelante.\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Espíritu:**  \r\n"
-			        + "Siempre estoy contigo, pero desaparezco en la oscuridad. ¿Qué soy?\r\n"
-			        + "";
+					+ "Siempre estoy contigo, pero desaparezco en la oscuridad. ¿Qué soy?\r\n" + "";
 			msg.dialogo();
 
-			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			        + "Una sombra...\r\n"
-			        + "";
+			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n" + "Una sombra...\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Espíritu:**  \r\n"
-			        + "No basta con conocer la respuesta. Debes pronunciarla.\r\n"
-			        + "";
+					+ "No basta con conocer la respuesta. Debes pronunciarla.\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Comienza Minijuego 2 - El Acertijo del Espíritu - Ruta del Mago]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			hunterMago.Minijuego2Mago();
 
 			if (DatosCompartidos.minijuegoGanado) {
 
-			    // Minijuego ganado
+				// Minijuego ganado
 
-			    DatosCompartidos.dialogoActual = "[El espíritu se aparta y la puerta se abre lentamente.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[El espíritu se aparta y la puerta se abre lentamente.]\r\n" + "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Espíritu:**  \r\n"
-			            + "Has respondido correctamente. El conocimiento todavía permanece en ti.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Espíritu:**  \r\n"
+						+ "Has respondido correctamente. El conocimiento todavía permanece en ti.\r\n" + "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			            + "Los acertijos son una forma bastante innecesaria de proteger una puerta, pero reconozco que funcionan.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
+						+ "Los acertijos son una forma bastante innecesaria de proteger una puerta, pero reconozco que funcionan.\r\n"
+						+ "";
+				msg.dialogo();
 
 			} else {
 
-			    // Minijuego perdido
+				// Minijuego perdido
 
-			    DatosCompartidos.dialogoActual = "[El espíritu se desvanece y la puerta permanece cerrada. Un mecanismo secundario se activa y abre un pasadizo lateral.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[El espíritu se desvanece y la puerta permanece cerrada. Un mecanismo secundario se activa y abre un pasadizo lateral.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			            + "Una respuesta incorrecta no significa que no exista otra forma de avanzar.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
+						+ "Una respuesta incorrecta no significa que no exista otra forma de avanzar.\r\n" + "";
+				msg.dialogo();
 			}
 
 			DatosCompartidos.minijuegoGanado = false;
 
-
-			// ######################################################################## ESCENA 6. LOS CRISTALES MÁGICOS ########################################################################
+			// ########################################################################
+			// ESCENA 6. LOS CRISTALES MÁGICOS
+			// ########################################################################
 
 			DatosCompartidos.dialogoActual = "### ESCENA 6. LOS CRISTALES MÁGICOS\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Edrian entra en una sala de experimentación. Tres cristales flotan sobre unos soportes de piedra. Cada uno muestra un número diferente.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			        + "Cristales de acumulación energética... Parece que los investigadores utilizaban este sistema para calcular la energía necesaria para activar sus mecanismos.\r\n"
-			        + "";
+					+ "Cristales de acumulación energética... Parece que los investigadores utilizaban este sistema para calcular la energía necesaria para activar sus mecanismos.\r\n"
+					+ "";
 			msg.dialogo();
 
-			DatosCompartidos.dialogoActual = "[Una inscripción aparece en la pared.]\r\n"
-			        + "";
+			DatosCompartidos.dialogoActual = "[Una inscripción aparece en la pared.]\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Inscripción:**  \r\n"
-			        + "Solo quien conozca la suma de las tres fuerzas podrá abrir el camino.\r\n"
-			        + "";
+					+ "Solo quien conozca la suma de las tres fuerzas podrá abrir el camino.\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			        + "No debería ser complicado. Veamos qué energía contienen.\r\n"
-			        + "";
+					+ "No debería ser complicado. Veamos qué energía contienen.\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Comienza Minijuego 3 - El Desafío de los Cristales Mágicos - Ruta del Mago]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			hunterMago.Minijuego3Mago();
 
 			if (DatosCompartidos.minijuegoGanado) {
 
-			    // Minijuego ganado
+				// Minijuego ganado
 
-			    DatosCompartidos.dialogoActual = "[Los tres cristales comienzan a brillar y una corriente mágica abre una puerta oculta.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Los tres cristales comienzan a brillar y una corriente mágica abre una puerta oculta.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			            + "La energía se ha estabilizado. Este sistema debía formar parte de los experimentos originales.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
+						+ "La energía se ha estabilizado. Este sistema debía formar parte de los experimentos originales.\r\n"
+						+ "";
+				msg.dialogo();
 
 			} else {
 
-			    // Minijuego perdido
+				// Minijuego perdido
 
-			    DatosCompartidos.dialogoActual = "[Los cristales pierden su brillo y el mecanismo se bloquea.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Los cristales pierden su brillo y el mecanismo se bloquea.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			            + "El cálculo no ha sido correcto. Tendré que buscar otra manera de continuar.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
+						+ "El cálculo no ha sido correcto. Tendré que buscar otra manera de continuar.\r\n" + "";
+				msg.dialogo();
 			}
 
 			DatosCompartidos.minijuegoGanado = false;
 
-
-			// ######################################################################## ESCENA 7. LA BIBLIOTECA SUBTERRÁNEA ########################################################################
+			// ########################################################################
+			// ESCENA 7. LA BIBLIOTECA SUBTERRÁNEA
+			// ########################################################################
 
 			DatosCompartidos.dialogoActual = "### ESCENA 7. LA BIBLIOTECA SUBTERRÁNEA\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Edrian desciende por una escalera de piedra hasta una biblioteca subterránea. Miles de libros y pergaminos flotan en el aire. Algunos se abren solos y muestran símbolos que cambian constantemente.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[En el centro de la sala aparece una figura humanoide sin rostro, formada por páginas, pergaminos y libros flotantes. Sus manos parecen plumas gigantes que escriben símbolos en el aire.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Odran:**  \r\n"
-			        + "Los documentos deben permanecer aquí. Ningún investigador volverá a leerlos.\r\n"
-			        + "";
+					+ "Los documentos deben permanecer aquí. Ningún investigador volverá a leerlos.\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			        + "Odran, el Bibliotecario Real. Conservaste todos los documentos relacionados con el ritual.\r\n"
-			        + "";
+					+ "Odran, el Bibliotecario Real. Conservaste todos los documentos relacionados con el ritual.\r\n"
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Odran:**  \r\n"
-			        + "Los estudié durante años. Advertí a los demás de los peligros. Intenté destruirlos cuando comprendí lo que habíamos hecho.\r\n"
-			        + "";
+					+ "Los estudié durante años. Advertí a los demás de los peligros. Intenté destruirlos cuando comprendí lo que habíamos hecho.\r\n"
+					+ "";
+			msg.dialogo();
+
+			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n" + "Pero terminaste fusionado con ellos.\r\n" + "";
+			msg.dialogo();
+
+			DatosCompartidos.dialogoActual = "**Odran:**  \r\n"
+					+ "¡El conocimiento no debe salir de esta biblioteca! ¡Nadie debe repetir nuestros errores!\r\n"
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			        + "Pero terminaste fusionado con ellos.\r\n"
-			        + "";
+					+ "No puedo permitir que los documentos que explican el origen del Umbral desaparezcan.\r\n" + "";
 			msg.dialogo();
 
-			DatosCompartidos.dialogoActual = "**Odran:**  \r\n"
-			        + "¡El conocimiento no debe salir de esta biblioteca! ¡Nadie debe repetir nuestros errores!\r\n"
-			        + "";
-			msg.dialogo();
-
-			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			        + "No puedo permitir que los documentos que explican el origen del Umbral desaparezcan.\r\n"
-			        + "";
-			msg.dialogo();
-
-			DatosCompartidos.dialogoActual = "**Odran:**  \r\n"
-			        + "¡ENTONCES SERÁS PARTE DE ELLOS!\r\n"
-			        + "";
+			DatosCompartidos.dialogoActual = "**Odran:**  \r\n" + "¡ENTONCES SERÁS PARTE DE ELLOS!\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Los libros comienzan a girar violentamente alrededor de Edrian.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Comienza combate con el guardián: El Archivista Hueco – Odran, el Bibliotecario Real]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Odran lanza páginas afiladas, crea muros de libros, invoca escrituras mágicas y modifica temporalmente el escenario mediante símbolos. Edrian debe esquivar las páginas, evitar quedar encerrado entre los muros y aprovechar los momentos en los que Odran escribe nuevos símbolos para atacarlo.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.vidaGuardian = ArchivistaHueco.vida;
@@ -1648,269 +1577,247 @@ public class proyectoAventura {
 
 			spar.combate();
 
-			if (MotorCombate.combate()) {
+			if (DatosCompartidos.combateGanado) {
 
-			    // Combate ganado
+				// Combate ganado
 
-			    DatosCompartidos.dialogoActual = "[Los libros caen lentamente al suelo. El cuerpo de Odran comienza a separarse de los documentos.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Los libros caen lentamente al suelo. El cuerpo de Odran comienza a separarse de los documentos.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Odran:**  \r\n"
-			            + "No... No destruyas los documentos...\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Odran:**  \r\n" + "No... No destruyas los documentos...\r\n" + "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			            + "No he venido a destruirlos. Quiero conocer la verdad.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
+						+ "No he venido a destruirlos. Quiero conocer la verdad.\r\n" + "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Odran:**  \r\n"
-			            + "Entonces... lee lo que nosotros nunca debimos escribir.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Odran:**  \r\n"
+						+ "Entonces... lee lo que nosotros nunca debimos escribir.\r\n" + "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "[Un enorme libro cae frente a Edrian. Sus páginas contienen los documentos originales del experimento.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Un enorme libro cae frente a Edrian. Sus páginas contienen los documentos originales del experimento.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Odran:**  \r\n"
-			            + "El ritual no pretendía simplemente conservar las almas. Buscábamos abrir una conexión permanente con el otro lado.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Odran:**  \r\n"
+						+ "El ritual no pretendía simplemente conservar las almas. Buscábamos abrir una conexión permanente con el otro lado.\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			            + "¿Y quién autorizó semejante experimento?\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Edrian:**  \r\n" + "¿Y quién autorizó semejante experimento?\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Odran:**  \r\n"
-			            + "El regente... Vaelthar.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Odran:**  \r\n" + "El regente... Vaelthar.\r\n" + "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "[Odran desaparece. Edrian recupera el tercer fragmento del sello y los documentos originales del experimento.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Odran desaparece. Edrian recupera el tercer fragmento del sello y los documentos originales del experimento.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			            + "Ahora conozco el origen de la investigación. Solo queda encontrar al responsable de autorizarla.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
+						+ "Ahora conozco el origen de la investigación. Solo queda encontrar al responsable de autorizarla.\r\n"
+						+ "";
+				msg.dialogo();
 
 			} else {
 
-			    // Combate perdido. Final malo.
+				// Combate perdido. Final malo.
 
-			    DatosCompartidos.dialogoActual = "[Edrian es derrotado por Odran. Los libros comienzan a cerrarse y las páginas lo envuelven por completo.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Edrian es derrotado por Odran. Los libros comienzan a cerrarse y las páginas lo envuelven por completo.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "[Se activa el final malo: El último experimento.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Se activa el final malo: El último experimento.]\r\n" + "";
+				msg.dialogo();
 
-			    System.err.println("Edrian es derrotado...");
-			    return;
+				System.err.println("Edrian es derrotado...");
+				return;
 			}
 
+			DatosCompartidos.combateGanado = false;
 
-			// ######################################################################## ESCENA 8. EL LABERINTO DE LAS ILUSIONES ########################################################################
+			// ########################################################################
+			// ESCENA 8. EL LABERINTO DE LAS ILUSIONES
+			// ########################################################################
 
 			DatosCompartidos.dialogoActual = "### ESCENA 8. EL LABERINTO DE LAS ILUSIONES\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Edrian abandona la biblioteca y entra en un pasillo que parece extenderse infinitamente. Las paredes cambian de posición y aparecen varias puertas idénticas.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			        + "Un laberinto de ilusiones. La magia altera la percepción del espacio y crea caminos que no existen.\r\n"
-			        + "";
+					+ "Un laberinto de ilusiones. La magia altera la percepción del espacio y crea caminos que no existen.\r\n"
+					+ "";
 			msg.dialogo();
 
-			DatosCompartidos.dialogoActual = "[Una voz aparece desde diferentes direcciones.]\r\n"
-			        + "";
+			DatosCompartidos.dialogoActual = "[Una voz aparece desde diferentes direcciones.]\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Voz desconocida:**  \r\n"
-			        + "Tres cruces... Tres decisiones... Solo el camino verdadero conduce al final.\r\n"
-			        + "";
+					+ "Tres cruces... Tres decisiones... Solo el camino verdadero conduce al final.\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			        + "Las ilusiones siempre tienen un punto débil. Tendré que encontrarlo.\r\n"
-			        + "";
+					+ "Las ilusiones siempre tienen un punto débil. Tendré que encontrarlo.\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Comienza Minijuego 4 - El Laberinto de las Ilusiones - Ruta del Mago]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			hunterMago.Minijuego4Mago();
 
 			if (DatosCompartidos.minijuegoGanado) {
 
-			    // Minijuego ganado
+				// Minijuego ganado
 
-			    DatosCompartidos.dialogoActual = "[Las paredes dejan de moverse y el pasillo se transforma en una escalera que conduce a una gran sala circular.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Las paredes dejan de moverse y el pasillo se transforma en una escalera que conduce a una gran sala circular.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			            + "La ilusión se ha desvanecido. El camino hacia la Sala del Astrolabio está abierto.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
+						+ "La ilusión se ha desvanecido. El camino hacia la Sala del Astrolabio está abierto.\r\n" + "";
+				msg.dialogo();
 
 			} else {
 
-			    // Minijuego perdido
+				// Minijuego perdido
 
-			    DatosCompartidos.dialogoActual = "[Las paredes comienzan a cerrarse y las puertas desaparecen. Edrian utiliza un hechizo para romper una de las paredes y consigue salir a un pasadizo secundario.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Las paredes comienzan a cerrarse y las puertas desaparecen. Edrian utiliza un hechizo para romper una de las paredes y consigue salir a un pasadizo secundario.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			            + "Una ilusión bastante elaborada. Pero ninguna magia es perfecta.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
+						+ "Una ilusión bastante elaborada. Pero ninguna magia es perfecta.\r\n" + "";
+				msg.dialogo();
 			}
 
 			DatosCompartidos.minijuegoGanado = false;
 
-
-			// ######################################################################## ESCENA 9. EL DUELO DE HECHIZOS ########################################################################
+			// ########################################################################
+			// ESCENA 9. EL DUELO DE HECHIZOS
+			// ########################################################################
 
 			DatosCompartidos.dialogoActual = "### ESCENA 9. EL DUELO DE HECHIZOS\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Antes de llegar a la Sala del Astrolabio, Edrian encuentra una cámara circular con tres símbolos elementales grabados en el suelo: fuego, agua y tierra.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
-			DatosCompartidos.dialogoActual = "[Una figura espectral aparece en el centro de la cámara.]\r\n"
-			        + "";
+			DatosCompartidos.dialogoActual = "[Una figura espectral aparece en el centro de la cámara.]\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Espíritu:**  \r\n"
-			        + "Para acceder al último recinto, deberás demostrar que conoces las fuerzas que gobiernan la magia.\r\n"
-			        + "";
+					+ "Para acceder al último recinto, deberás demostrar que conoces las fuerzas que gobiernan la magia.\r\n"
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			        + "Fuego, agua y tierra. Un sistema elemental bastante básico.\r\n"
-			        + "";
+					+ "Fuego, agua y tierra. Un sistema elemental bastante básico.\r\n" + "";
 			msg.dialogo();
 
-			DatosCompartidos.dialogoActual = "**Espíritu:**  \r\n"
-			        + "Entonces no tendrás problemas para vencerme.\r\n"
-			        + "";
+			DatosCompartidos.dialogoActual = "**Espíritu:**  \r\n" + "Entonces no tendrás problemas para vencerme.\r\n"
+					+ "";
 			msg.dialogo();
 
-			DatosCompartidos.dialogoActual = "[Comienza Minijuego 5 - El Duelo de Hechizos - Ruta del Mago]\r\n"
-			        + "";
+			DatosCompartidos.dialogoActual = "[Comienza Minijuego 5 - El Duelo de Hechizos - Ruta del Mago]\r\n" + "";
 			msg.dialogo();
 
 			hunterMago.Minijuego5Mago();
 
 			if (DatosCompartidos.minijuegoGanado) {
 
-			    // Minijuego ganado
+				// Minijuego ganado
 
-			    DatosCompartidos.dialogoActual = "[El espíritu pierde su forma y los tres símbolos elementales comienzan a brillar.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[El espíritu pierde su forma y los tres símbolos elementales comienzan a brillar.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Espíritu:**  \r\n"
-			            + "Has demostrado que comprendes las fuerzas elementales. Puedes continuar.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Espíritu:**  \r\n"
+						+ "Has demostrado que comprendes las fuerzas elementales. Puedes continuar.\r\n" + "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			            + "La magia no consiste únicamente en acumular poder. También hay que comprender cómo interactúan sus fuerzas.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
+						+ "La magia no consiste únicamente en acumular poder. También hay que comprender cómo interactúan sus fuerzas.\r\n"
+						+ "";
+				msg.dialogo();
 
 			} else {
 
-			    // Minijuego perdido
+				// Minijuego perdido
 
-			    DatosCompartidos.dialogoActual = "[El espíritu recupera su forma y los símbolos se apagan.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[El espíritu recupera su forma y los símbolos se apagan.]\r\n" + "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			            + "No he conseguido superar el duelo. Pero no necesito demostrar mi dominio elemental para continuar investigando.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
+						+ "No he conseguido superar el duelo. Pero no necesito demostrar mi dominio elemental para continuar investigando.\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "[Una puerta lateral se abre lentamente.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Una puerta lateral se abre lentamente.]\r\n" + "";
+				msg.dialogo();
 			}
 
 			DatosCompartidos.minijuegoGanado = false;
 
-
-			// ######################################################################## ESCENA 10. CUARTO GUARDIÁN: EL REY DE LA ÓRBITA ########################################################################
+			// ########################################################################
+			// ESCENA 10. CUARTO GUARDIÁN: EL REY DE LA ÓRBITA
+			// ########################################################################
 
 			DatosCompartidos.dialogoActual = "### ESCENA 10. CUARTO GUARDIÁN: EL REY DE LA ÓRBITA\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Edrian entra en la Sala del Astrolabio. En el centro se encuentra un enorme mecanismo rodeado de anillos mágicos. En lo alto aparece una figura real deformada, cubierta por una armadura dorada. Una esfera de energía incrustada en su pecho contiene cientos de pequeñas luces.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
-			DatosCompartidos.dialogoActual = "**Vaelthar:**  \r\n"
-			        + "¿Quién se atreve a entrar en mi sala?\r\n"
-			        + "";
-			msg.dialogo();
-
-			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			        + "Vaelthar, el Regente de Valdoria. El hombre que autorizó el ritual.\r\n"
-			        + "";
-			msg.dialogo();
-
-			DatosCompartidos.dialogoActual = "**Vaelthar:**  \r\n"
-			        + "¡El ritual debía salvar a mi pueblo! ¡Debía vencer a la muerte y conservar todo aquello que amábamos!\r\n"
-			        + "";
+			DatosCompartidos.dialogoActual = "**Vaelthar:**  \r\n" + "¿Quién se atreve a entrar en mi sala?\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			        + "Pero fracasó. Las almas quedaron atrapadas y Valdoria fue destruida.\r\n"
-			        + "";
+					+ "Vaelthar, el Regente de Valdoria. El hombre que autorizó el ritual.\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Vaelthar:**  \r\n"
-			        + "¡Todavía puedo corregirlo! ¡Solo necesito mantener el control del Umbral!\r\n"
-			        + "";
+					+ "¡El ritual debía salvar a mi pueblo! ¡Debía vencer a la muerte y conservar todo aquello que amábamos!\r\n"
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			        + "No puedes corregir un error repitiéndolo una y otra vez.\r\n"
-			        + "";
+					+ "Pero fracasó. Las almas quedaron atrapadas y Valdoria fue destruida.\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Vaelthar:**  \r\n"
-			        + "¡No permitiré que destruyas mi última oportunidad!\r\n"
-			        + "";
+					+ "¡Todavía puedo corregirlo! ¡Solo necesito mantener el control del Umbral!\r\n" + "";
+			msg.dialogo();
+
+			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
+					+ "No puedes corregir un error repitiéndolo una y otra vez.\r\n" + "";
+			msg.dialogo();
+
+			DatosCompartidos.dialogoActual = "**Vaelthar:**  \r\n"
+					+ "¡No permitiré que destruyas mi última oportunidad!\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Los anillos que rodean al rey comienzan a girar a gran velocidad. La gravedad de la sala se altera y varios objetos se elevan del suelo.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Comienza combate con el guardián: El Rey de la Órbita – Vaelthar, el Regente de Valdoria]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Vaelthar alterna ataques mágicos y físicos, utiliza campos gravitatorios, crea zonas de energía y cambia la posición del escenario. Edrian debe aprovechar sus ataques a distancia, utilizar el escudo rúnico para protegerse y lanzar sus hechizos más poderosos cuando el rey quede expuesto.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Durante la última fase, los anillos que rodean a Vaelthar se rompen y liberan una gran cantidad de almas atrapadas. La esfera de su pecho comienza a brillar intensamente.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.vidaGuardian = ReyOrbita.vida;
@@ -1923,207 +1830,190 @@ public class proyectoAventura {
 
 			spar.combate();
 
-			if (MotorCombate.combate()) {
+			if (DatosCompartidos.combateGanado) {
 
-			    // Combate ganado
+				// Combate ganado
 
-			    DatosCompartidos.dialogoActual = "[Vaelthar cae lentamente. Los anillos mágicos se desprenden de su cuerpo y la esfera de su pecho comienza a agrietarse.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Vaelthar cae lentamente. Los anillos mágicos se desprenden de su cuerpo y la esfera de su pecho comienza a agrietarse.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Vaelthar:**  \r\n"
-			            + "No... No puede terminar así...\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Vaelthar:**  \r\n" + "No... No puede terminar así...\r\n" + "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			            + "Tu pueblo no necesitaba vivir para siempre. Necesitaba que alguien aceptara que la muerte también forma parte de la vida.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
+						+ "Tu pueblo no necesitaba vivir para siempre. Necesitaba que alguien aceptara que la muerte también forma parte de la vida.\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Vaelthar:**  \r\n"
-			            + "Solo quería salvarlos...\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Vaelthar:**  \r\n" + "Solo quería salvarlos...\r\n" + "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			            + "Y por eso autorizaste algo que nunca llegaste a comprender.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
+						+ "Y por eso autorizaste algo que nunca llegaste a comprender.\r\n" + "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "[La esfera se rompe y cientos de pequeñas luces comienzan a elevarse por la sala.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[La esfera se rompe y cientos de pequeñas luces comienzan a elevarse por la sala.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Vaelthar:**  \r\n"
-			            + "Entonces... que alguien descubra qué había realmente al otro lado.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Vaelthar:**  \r\n"
+						+ "Entonces... que alguien descubra qué había realmente al otro lado.\r\n" + "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "[Vaelthar desaparece. Edrian recupera el cuarto y último fragmento del sello.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Vaelthar desaparece. Edrian recupera el cuarto y último fragmento del sello.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "[Los cuatro fragmentos comienzan a flotar alrededor de Edrian. Una puerta situada detrás del astrolabio se abre lentamente.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Los cuatro fragmentos comienzan a flotar alrededor de Edrian. Una puerta situada detrás del astrolabio se abre lentamente.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			            + "El origen del ritual... Los documentos... Las almas...\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
+						+ "El origen del ritual... Los documentos... Las almas...\r\n" + "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			            + "Por fin estoy cerca de conocer la verdad.\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "**Edrian:**  \r\n" + "Por fin estoy cerca de conocer la verdad.\r\n"
+						+ "";
+				msg.dialogo();
 
 			} else {
 
-			    // Combate perdido. Final malo.
+				// Combate perdido. Final malo.
 
-			    DatosCompartidos.dialogoActual = "[Edrian es derrotado por Vaelthar. Los anillos mágicos se detienen y la esfera del pecho del rey vuelve a iluminar la sala.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Edrian es derrotado por Vaelthar. Los anillos mágicos se detienen y la esfera del pecho del rey vuelve a iluminar la sala.]\r\n"
+						+ "";
+				msg.dialogo();
 
-			    DatosCompartidos.dialogoActual = "[Se activa el final malo: El último experimento.]\r\n"
-			            + "";
-			    msg.dialogo();
+				DatosCompartidos.dialogoActual = "[Se activa el final malo: El último experimento.]\r\n" + "";
+				msg.dialogo();
 
-			    System.err.println("Edrian es derrotado...");
-			    return;
+				System.err.println("Edrian es derrotado...");
+				return;
 			}
 
+			DatosCompartidos.combateGanado = false;
 
-			// ######################################################################## FINAL BUENO. EL CONOCIMIENTO PROHIBIDO ########################################################################
+			// ########################################################################
+			// FINAL BUENO. EL CONOCIMIENTO PROHIBIDO
+			// ########################################################################
 
 			DatosCompartidos.dialogoActual = "### FINAL BUENO – EL CONOCIMIENTO PROHIBIDO\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Edrian entra en la cámara del Umbral. Una enorme estructura circular ilumina la estancia. Miles de pequeñas luces flotan en el aire. Cada una representa el alma de uno de los antiguos habitantes de Valdoria.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[En el centro se encuentra el Corazón del Umbral. Los símbolos mágicos de su libro comienzan a escribirse solos. Una energía desconocida recorre sus manos.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
-			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			        + "El Corazón del Umbral...\r\n"
-			        + "";
+			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n" + "El Corazón del Umbral...\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Edrian se acerca lentamente a la reliquia. Las almas comienzan a girar a su alrededor. Algunas se alejan, otras parecen observarlo y unas pocas se acercan como si reconocieran su presencia.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			        + "Durante años he buscado una respuesta. La Academia me dijo que este conocimiento debía permanecer oculto. Los investigadores de Valdoria intentaron comprenderlo y terminaron destruyendo su propio hogar.\r\n"
-			        + "";
+					+ "Durante años he buscado una respuesta. La Academia me dijo que este conocimiento debía permanecer oculto. Los investigadores de Valdoria intentaron comprenderlo y terminaron destruyendo su propio hogar.\r\n"
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[El libro de Edrian comienza a pasar sus páginas sin que nadie lo toque. Aparecen símbolos que no había visto nunca.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			        + "Ahora lo entiendo... El ritual no era el final de la investigación. Era solamente el principio.\r\n"
-			        + "";
+					+ "Ahora lo entiendo... El ritual no era el final de la investigación. Era solamente el principio.\r\n"
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Una voz parece surgir desde el interior del Corazón del Umbral.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Voz desconocida:**  \r\n"
-			        + "Has llegado hasta aquí buscando conocimiento. ¿Qué harás ahora que lo tienes delante?\r\n"
-			        + "";
+					+ "Has llegado hasta aquí buscando conocimiento. ¿Qué harás ahora que lo tienes delante?\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Edrian observa las miles de almas que flotan a su alrededor. Después extiende lentamente una mano hacia la reliquia.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			        + "Toda mi vida he querido descubrir qué hay más allá de los límites de la magia.\r\n"
-			        + "";
+					+ "Toda mi vida he querido descubrir qué hay más allá de los límites de la magia.\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Una enorme corriente de energía envuelve la cámara. Los símbolos de su libro comienzan a brillar y la luz del Corazón del Umbral aumenta.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
-			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			        + "Y ahora... por fin puedo conocerlo.\r\n"
-			        + "";
+			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n" + "Y ahora... por fin puedo conocerlo.\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Edrian se acerca todavía más a la reliquia. La cámara comienza a alejarse lentamente, dejando su figura cada vez más pequeña frente al Corazón del Umbral.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
-			DatosCompartidos.dialogoActual = "[La luz aumenta hasta cubrir toda la pantalla.]\r\n"
-			        + "";
+			DatosCompartidos.dialogoActual = "[La luz aumenta hasta cubrir toda la pantalla.]\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[La escena termina antes de revelar qué hace Edrian con la reliquia.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**FIN – EL CONOCIMIENTO PROHIBIDO**";
 			msg.dialogo();
 
+			// ########################################################################
+			// FINAL MALO. EL ÚLTIMO EXPERIMENTO
+			// ########################################################################
 
-			// ######################################################################## FINAL MALO. EL ÚLTIMO EXPERIMENTO ########################################################################
-
-			// Este final se muestra si Edrian es derrotado en cualquiera de los cuatro combates.
+			// Este final se muestra si Edrian es derrotado en cualquiera de los cuatro
+			// combates.
 			// En cada derrota se interrumpe la ruta mediante break.
 
 			DatosCompartidos.dialogoActual = "### FINAL MALO – EL ÚLTIMO EXPERIMENTO\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Edrian cae al suelo. Su libro mágico se desliza por la piedra y varias páginas salen despedidas. Los hechizos dejan de responder y una energía oscura comienza a rodear su cuerpo.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
-			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			        + "No... No puede terminar así...\r\n"
-			        + "";
+			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n" + "No... No puede terminar así...\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Edrian intenta alcanzar su libro, pero una fuerza invisible lo arrastra hacia la oscuridad.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
-			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			        + "Estaba tan cerca... Después de tantos años...\r\n"
-			        + "";
+			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n" + "Estaba tan cerca... Después de tantos años...\r\n"
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Las páginas del libro comienzan a arder con una llama azul. Los símbolos mágicos desaparecen uno tras otro.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**Voz desconocida:**  \r\n"
-			        + "Otro investigador... Otro que buscó aquello que nunca debió encontrar.\r\n"
-			        + "";
+					+ "Otro investigador... Otro que buscó aquello que nunca debió encontrar.\r\n" + "";
 			msg.dialogo();
 
-			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n"
-			        + "El conocimiento... No puede desaparecer...\r\n"
-			        + "";
+			DatosCompartidos.dialogoActual = "**Edrian:**  \r\n" + "El conocimiento... No puede desaparecer...\r\n"
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[Una explosión de energía ilumina brevemente la sala. Cuando la luz se desvanece, Edrian ha desaparecido.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "[La última escena muestra su libro abierto en el suelo. Una página comienza a escribirse sola con símbolos desconocidos.]\r\n"
-			        + "";
+					+ "";
 			msg.dialogo();
 
-			DatosCompartidos.dialogoActual = "[En la última línea aparece una frase:]\r\n"
-			        + "";
+			DatosCompartidos.dialogoActual = "[En la última línea aparece una frase:]\r\n" + "";
 			msg.dialogo();
 
 			DatosCompartidos.dialogoActual = "**«El experimento todavía no ha terminado».**";
@@ -2134,23 +2024,10 @@ public class proyectoAventura {
 
 			DatosCompartidos.dialogoActual = "**FIN – EL ÚLTIMO EXPERIMENTO**";
 			msg.dialogo();
-			
-			
-			
-			
-			// Establece las estadísticas del cazador
-
-			DatosCompartidos.vidaHunter = vida;
-			DatosCompartidos.ataqueFisicoHunter = ataqueFisico;
-			DatosCompartidos.poderMagicoHunter = poderMagico;
-			DatosCompartidos.defensaHunter = defensa;
-			DatosCompartidos.velocidadHunter = velocidad;
-			DatosCompartidos.manaHunter = mana;
-			DatosCompartidos.estaminaHunter = estamina;
 
 			// COMIENZA EL GUIÓN
 		} else if (ruta.equals(nigromante.ruta)) {
-			System.out.println("Ruta de los Muertos");
+
 			// Establece las estadísticas del cazador
 
 			DatosCompartidos.vidaHunter = vida;
@@ -2245,18 +2122,16 @@ public class proyectoAventura {
 			DatosCompartidos.manaGuardian = ViudaRaices.mana;
 			DatosCompartidos.estaminaGuardian = ViudaRaices.estamina;
 			spar.combate();
-			if (MotorCombate.combate()) {
+			if (DatosCompartidos.combateGanado) {
 				// Combate ganado
 				DatosCompartidos.dialogoActual = "[Mirena cae al suelo. Las raíces dejan de moverse y su máscara se rompe. Una figura espiritual aparece entre los árboles.]\r\n"
 						+ "";
 				msg.dialogo();
 				DatosCompartidos.dialogoActual = "**Mirena:**  \r\n"
-						+ "Solo quería protegerlos... No sabía que habían quedado atrapados para siempre.\r\n"
-						+ "";
+						+ "Solo quería protegerlos... No sabía que habían quedado atrapados para siempre.\r\n" + "";
 				msg.dialogo();
 				DatosCompartidos.dialogoActual = "**Malachar:**  \r\n"
-						+ "La maldición os arrebató incluso el derecho a descansar.\r\n"
-						+ "";
+						+ "La maldición os arrebató incluso el derecho a descansar.\r\n" + "";
 				msg.dialogo();
 				DatosCompartidos.dialogoActual = "[Malachar recupera el primer fragmento del sello y recibe recuerdos de los enterramientos realizados durante la epidemia.]\r\n"
 						+ "";
@@ -2269,13 +2144,15 @@ public class proyectoAventura {
 				// Combate perdido. Final malo.
 				DatosCompartidos.dialogoActual = "**Malachar:**  \r\n"
 						+ "Estas memorias... muestran cómo comenzó todo. Aún quedan demasiadas almas por encontrar.\r\n"
-						+ "\r\n"
-						+ "";
+						+ "\r\n" + "";
 				msg.dialogo();
 				System.err.println("Malachar es derrotado...");
 				// Fin del juego.
 				return;
 			}
+
+			DatosCompartidos.combateGanado = false;
+
 			DatosCompartidos.dialogoActual = "### ESCENA 4. EL JUICIO DE LOS ESPÍRITUS\r\n" + "";
 			msg.dialogo();
 			DatosCompartidos.dialogoActual = "[Malachar abandona el cementerio y llega al Río de los Susurros. Una barca construida con huesos y madera podrida aparece entre la niebla. Tres espíritus se manifiestan en la orilla.]\r\n"
@@ -2285,8 +2162,7 @@ public class proyectoAventura {
 			msg.dialogo();
 			DatosCompartidos.dialogoActual = "**Espíritu 2:**  \r\n" + "El espíritu 3 está mintiendo.\r\n" + "";
 			msg.dialogo();
-			DatosCompartidos.dialogoActual = "**Espíritu 3:**  \r\n" + "Los espíritus 1 y 2 están mintiendo.\r\n"
-					+ "";
+			DatosCompartidos.dialogoActual = "**Espíritu 3:**  \r\n" + "Los espíritus 1 y 2 están mintiendo.\r\n" + "";
 			msg.dialogo();
 			DatosCompartidos.dialogoActual = "**Malachar:**  \r\n"
 					+ "Tres voces... pero solo una dice la verdad. No permitiré que volváis a confundirme.\r\n" + "";
@@ -2331,8 +2207,7 @@ public class proyectoAventura {
 			DatosCompartidos.dialogoActual = "**Malachar:**  \r\n"
 					+ "No puedes seguir condenándolas a vagar entre los dos mundos.\r\n" + "";
 			msg.dialogo();
-			DatosCompartidos.dialogoActual = "**Ferrán:**  \r\n" + "¡Nadie puede escapar de esta corriente!\r\n"
-					+ "";
+			DatosCompartidos.dialogoActual = "**Ferrán:**  \r\n" + "¡Nadie puede escapar de esta corriente!\r\n" + "";
 			msg.dialogo();
 			DatosCompartidos.dialogoActual = "[Comienza combate con el guardián: El Barquero sin Rostro – Ferrán, el Barquero]\r\n"
 					+ "";
@@ -2348,7 +2223,7 @@ public class proyectoAventura {
 			DatosCompartidos.manaGuardian = Barquero.mana;
 			DatosCompartidos.estaminaGuardian = Barquero.estamina;
 			spar.combate();
-			if (MotorCombate.combate()) {
+			if (DatosCompartidos.combateGanado) {
 				// Combate ganado
 				DatosCompartidos.dialogoActual = "[La barca se detiene. Las cadenas caen al agua y la corriente comienza a tranquilizarse.]\r\n"
 						+ "";
@@ -2373,6 +2248,9 @@ public class proyectoAventura {
 				// Fin del juego.
 				return;
 			}
+
+			DatosCompartidos.combateGanado = false;
+
 			DatosCompartidos.dialogoActual = "### ESCENA 6. EL EQUILIBRIO DE LAS ALMAS\r\n" + "";
 			msg.dialogo();
 			DatosCompartidos.dialogoActual = "[Malachar llega a una cámara funeraria. En el centro hay un círculo de piedra rodeado de símbolos. Una pequeña luz espiritual aparece sobre él.]\r\n"
@@ -2395,8 +2273,8 @@ public class proyectoAventura {
 				DatosCompartidos.dialogoActual = "[La energía se estabiliza y los símbolos del suelo comienzan a brillar.]\r\n"
 						+ "";
 				msg.dialogo();
-				DatosCompartidos.dialogoActual = "**Espíritu:**  \r\n" + "Has comprendido el equilibrio. Puedes continuar.\r\n"
-						+ "";
+				DatosCompartidos.dialogoActual = "**Espíritu:**  \r\n"
+						+ "Has comprendido el equilibrio. Puedes continuar.\r\n" + "";
 				msg.dialogo();
 				DatosCompartidos.dialogoActual = "**Malachar:**  \r\n"
 						+ "Las almas necesitan libertad, no otra prisión.\r\n" + "";
@@ -2463,8 +2341,7 @@ public class proyectoAventura {
 					+ "¡No existe descanso! ¡No existe despedida! ¡Solo queda nuestro canto!\r\n" + "";
 			msg.dialogo();
 			DatosCompartidos.dialogoActual = "**Malachar:**  \r\n"
-					+ "No sois culpables de lo que ocurrió. Pero no puedo permitir que sigáis atrapadas aquí.\r\n"
-					+ "";
+					+ "No sois culpables de lo que ocurrió. Pero no puedo permitir que sigáis atrapadas aquí.\r\n" + "";
 			msg.dialogo();
 			DatosCompartidos.dialogoActual = "[Comienza combate con el guardián: El Coro de las Voces Perdidas – Las Hermanas de Valdoria]\r\n"
 					+ "";
@@ -2480,7 +2357,7 @@ public class proyectoAventura {
 			DatosCompartidos.manaGuardian = CoroVoces.mana;
 			DatosCompartidos.estaminaGuardian = CoroVoces.estamina;
 			spar.combate();
-			if (MotorCombate.combate()) {
+			if (DatosCompartidos.combateGanado) {
 				// Combate ganado
 				DatosCompartidos.dialogoActual = "[Las figuras comienzan a separarse. Las voces se apagan hasta que solo queda un susurro.]\r\n"
 						+ "";
@@ -2502,6 +2379,9 @@ public class proyectoAventura {
 				// Fin del juego.
 				return;
 			}
+
+			DatosCompartidos.combateGanado = false;
+
 			DatosCompartidos.dialogoActual = "### ESCENA 9. EL PACTO PROHIBIDO\r\n" + "";
 			msg.dialogo();
 			DatosCompartidos.dialogoActual = "[Malachar llega a la Cripta de los Sacrificios. El suelo está cubierto de restos de armaduras y cadáveres. En el centro de la sala aparece un espíritu que le ofrece tres pactos.]\r\n"
@@ -2558,7 +2438,7 @@ public class proyectoAventura {
 			DatosCompartidos.manaGuardian = DevoradorAlmas.mana;
 			DatosCompartidos.estaminaGuardian = DevoradorAlmas.estamina;
 			spar.combate();
-			if (MotorCombate.combate()) {
+			if (DatosCompartidos.combateGanado) {
 				// Combate ganado
 				DatosCompartidos.dialogoActual = "[Norgath comienza a desmoronarse. Los rostros atrapados en su cuerpo recuperan brevemente su identidad antes de convertirse en pequeñas luces.]\r\n"
 						+ "";
@@ -2580,6 +2460,9 @@ public class proyectoAventura {
 				// Fin del juego.
 				return;
 			}
+
+			DatosCompartidos.combateGanado = false;
+
 			// FINAL BUENO – EL ÚLTIMO DESCANSO
 			DatosCompartidos.dialogoActual = "# FINAL BUENO – EL ÚLTIMO DESCANSO\r\n" + "";
 			msg.dialogo();
@@ -2592,7 +2475,8 @@ public class proyectoAventura {
 			DatosCompartidos.dialogoActual = "**Malachar:**  \r\n"
 					+ "Tantas voces... Tantas vidas que han permanecido atrapadas durante siglos.\r\n" + "";
 			msg.dialogo();
-			DatosCompartidos.dialogoActual = "[Malachar deja caer su bastón y extiende una mano hacia las almas.]\r\n" + "";
+			DatosCompartidos.dialogoActual = "[Malachar deja caer su bastón y extiende una mano hacia las almas.]\r\n"
+					+ "";
 			msg.dialogo();
 			DatosCompartidos.dialogoActual = "**Voz espiritual:**  \r\n" + "¿Nos dejarás marchar?\r\n" + "";
 			msg.dialogo();
@@ -2611,7 +2495,8 @@ public class proyectoAventura {
 			DatosCompartidos.dialogoActual = "[La niebla que cubría Valdoria comienza a desaparecer. Por primera vez en siglos, la campana del pueblo permanece en silencio.]\r\n"
 					+ "";
 			msg.dialogo();
-			DatosCompartidos.dialogoActual = "**Malachar:**  \r\n" + "Descansad. Ya nadie volverá a encerraros.\r\n" + "";
+			DatosCompartidos.dialogoActual = "**Malachar:**  \r\n" + "Descansad. Ya nadie volverá a encerraros.\r\n"
+					+ "";
 			msg.dialogo();
 			DatosCompartidos.dialogoActual = "[Malachar observa cómo las últimas luces desaparecen en el cielo. Su búsqueda ha terminado, aunque nunca ha descubierto por completo qué le ocurrió a su maestro.]\r\n"
 					+ "";

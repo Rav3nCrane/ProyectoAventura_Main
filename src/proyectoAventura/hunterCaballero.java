@@ -106,7 +106,7 @@ public class hunterCaballero {
 
 		// Resultado final del combate.
 		if (puntosJugador >= 2) {
-
+			DatosCompartidos.minijuegoGanado = true;
 			System.out.println("¡Victoria! Has vencido al guerrero.");
 			System.out.println("Has demostrado tu habilidad con la espada.");
 
@@ -169,7 +169,7 @@ public class hunterCaballero {
 
 		// Resultado final de la prueba.
 		if (aciertos >= 2) {
-
+			DatosCompartidos.minijuegoGanado = true;
 			System.out.println("¡Prueba superada!");
 			System.out.println("Tu puntería es digna de un gran caballero.");
 
@@ -244,7 +244,7 @@ public class hunterCaballero {
 
 		// Resultado final de la defensa.
 		if (defensas >= 2) {
-
+			DatosCompartidos.minijuegoGanado = true;
 			System.out.println("¡Victoria! Has protegido el castillo.");
 			System.out.println("Los soldados celebran tu valentía.");
 
@@ -311,7 +311,7 @@ public class hunterCaballero {
 
 		// Comprobamos si has conseguido cruzar el puente.
 		if (vidas > 0) {
-
+			DatosCompartidos.minijuegoGanado = true;
 			System.out.println("¡Has cruzado el puente!");
 			System.out.println("Has superado la prueba del caballero.");
 
@@ -556,6 +556,7 @@ public class hunterCaballero {
 
 				// Comprobar el resultado de la partida
 				if (tesorosEncontrados == 5) {
+					DatosCompartidos.minijuegoGanado = true;
 					System.out.println("\n¡VICTORIA! Has encontrado los cinco tesoros.");
 				} else {
 					System.out.println("\n¡DERROTA! Te has quedado sin intentos.");

@@ -7,10 +7,10 @@ import java.util.Random;
 import java.util.Scanner;
 
 public class MotorCombate {
-	public static boolean combate() {
+	void combate() {
 		Scanner sc = new Scanner(System.in);
 		Random rd = new Random();
-		boolean combate = false;
+		boolean combateEnCurso = false;
 
 		// Jugador
 		int vidaHunter = DatosCompartidos.vidaHunter;
@@ -35,9 +35,9 @@ public class MotorCombate {
 		final int maxEstaminaGuardian = DatosCompartidos.estaminaGuardian;
 
 		// Combate por turnos:
-		combate = true;
+		combateEnCurso = true;
 
-		while (combate) {
+		while (combateEnCurso) {
 
 			System.out.println("\n=== GUARDIÁN === VIDA: " + vidaGuardian + " DEFENSA: " + defensaGuardian + " MANA: "
 					+ manaGuardian + " ESTAMINA: " + estaminaGuardian + " ===");
@@ -142,11 +142,11 @@ public class MotorCombate {
 
 			// Comprueba si alguno ha caído
 			if (vidaHunter <= 0 || vidaGuardian <= 0) {
-				combate = false;
+				combateEnCurso = false;
 			}
 
 			// El más lento de los dos realiza su acción (si el combate sigue)
-			if (combate) {
+			if (combateEnCurso) {
 				if (ventaja == 1) {
 					System.out.println("Ahora es turno del guardián.");
 					vidaHunter = Math.max(0, vidaHunter - danioGuardian);
@@ -159,7 +159,7 @@ public class MotorCombate {
 
 				// Comprueba nuevamente
 				if (vidaHunter <= 0 || vidaGuardian <= 0) {
-					combate = false;
+					combateEnCurso = false;
 				}
 			}
 
@@ -171,14 +171,12 @@ public class MotorCombate {
 		}
 
 		// Determina quién ha ganado viendo a quién se le acabó la vida primero
-		boolean combateGanado;
 		if (vidaHunter <= 0) {
-			combateGanado = false;
+			DatosCompartidos.combateGanado = false;
 			System.err.println("\nHas caído en combate...");
 		} else {
-			combateGanado = true;
+			DatosCompartidos.combateGanado = true;
 			System.out.println("\nFelicidades, has vencido.");
 		}
-		return combateGanado;
 	}
 }

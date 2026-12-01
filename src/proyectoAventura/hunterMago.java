@@ -61,6 +61,7 @@ public class hunterMago {
 			if (respuesta < 1 || respuesta > 5) {
 				System.out.println("Esa runa no existe.");
 			} else if (respuesta == runaCorrecta) {
+				DatosCompartidos.minijuegoGanado = true;
 				System.out.println("¡Correcto! Has descubierto la runa oculta.");
 			} else {
 				intentos--;
@@ -92,6 +93,7 @@ public class hunterMago {
 		respuesta = sc.nextLine();
 
 		if (respuesta.equalsIgnoreCase("sombra")) {
+			DatosCompartidos.minijuegoGanado = true;
 			System.out.println("¡Correcto! El espíritu te permite continuar.");
 		} else {
 			System.out.println("Respuesta incorrecta. El espíritu desaparece.");
@@ -129,6 +131,7 @@ public class hunterMago {
 			respuesta = sc.nextInt();
 
 			if (respuesta == resultado) {
+				DatosCompartidos.minijuegoGanado = true;
 				System.out.println("¡Correcto! Los cristales comienzan a brillar.");
 				break;
 			} else {
@@ -172,6 +175,7 @@ public class hunterMago {
 				System.out.println("Ese camino no existe.");
 			} else if (respuesta == 2) {
 				aciertos++;
+				DatosCompartidos.minijuegoGanado = true;
 				System.out.println("¡Correcto! Has superado el cruce.");
 				System.out.println("Cruces superados: " + aciertos + "/3");
 			} else {
@@ -248,10 +252,12 @@ public class hunterMago {
 		System.out.println("\n========== RESULTADO FINAL ==========");
 
 		if (puntosJugador > puntosEnemigo) {
+			DatosCompartidos.minijuegoGanado = true;
 			System.out.println("¡Has ganado el duelo de hechizos!");
 		} else if (puntosJugador < puntosEnemigo) {
 			System.out.println("El espíritu ha ganado el duelo.");
 		} else {
+			DatosCompartidos.minijuegoGanado = true;
 			System.out.println("¡El duelo ha terminado en empate!");
 		}
 	}
