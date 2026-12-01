@@ -77,9 +77,15 @@ public class MotorCombate {
 				danioHunter = Math.max(0, poderMagicoHunter * 2 - defensaGuardian);
 			} else if (opcion == 5) {
 				danioHunter = 0;
+				vidaHunter += 20;
 				estaminaHunter = Math.min(maxEstaminaHunter, estaminaHunter + 2);
 				manaHunter = Math.min(maxManaHunter, manaHunter + 1);
 				System.out.println("\nDescansas y recuperas energía.");
+			}
+			// Cheat para ganar instantáneamente
+			else if (opcion == 2121) {
+				DatosCompartidos.combateGanado = true;
+				break;
 			} else {
 				System.err.println("\nOpción no válida o no dispones de energía suficiente para hacer eso...");
 				continue;
