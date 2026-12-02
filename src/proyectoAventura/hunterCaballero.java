@@ -68,7 +68,7 @@ public class hunterCaballero {
 			} while (ataque < 1 || ataque > 3);
 
 			// El enemigo elige aleatoriamente dónde defenderse.
-			defensa = aleatorio.nextInt(3) + 1;
+			defensa = aleatorio.nextInt(1,4);
 
 			System.out.println("\nEl enemigo se defiende:");
 
@@ -85,8 +85,7 @@ public class hunterCaballero {
 
 				System.out.println("¡El enemigo ha bloqueado tu ataque!");
 
-			} else if ((ataque == 1 && defensa == 3) || (ataque == 2 && defensa == 1)
-					|| (ataque == 3 && defensa == 2)) {
+			} else if ((ataque == 1 && defensa == 3) || (ataque == 2 && defensa == 1)|| (ataque == 3 && defensa == 2)) {
 
 				System.out.println("¡Has conseguido golpear al enemigo!");
 				puntosJugador++;
@@ -138,7 +137,7 @@ public class hunterCaballero {
 		while (flecha <= 3) {
 
 			// La diana aparece en una posición aleatoria.
-			diana = aleatorio.nextInt(5) + 1;
+			diana = aleatorio.nextInt(1,6);
 
 			System.out.println("FLECHA " + flecha);
 			System.out.println("¿Dónde vas a disparar?");
@@ -214,7 +213,7 @@ public class hunterCaballero {
 			} while (puertaDefendida < 1 || puertaDefendida > 3);
 
 			// Los enemigos eligen una puerta al azar.
-			puertaAtacada = aleatorio.nextInt(3) + 1;
+			puertaAtacada = aleatorio.nextInt(1,4);
 
 			System.out.println("\n¡Los enemigos atacan!");
 
@@ -289,7 +288,7 @@ public class hunterCaballero {
 			} while (eleccion < 1 || eleccion > 3);
 
 			// Elegimos aleatoriamente la piedra segura.
-			piedraSegura = aleatorio.nextInt(3) + 1;
+			piedraSegura = aleatorio.nextInt(1,4);
 
 			if (eleccion == piedraSegura) {
 
@@ -386,30 +385,30 @@ public class hunterCaballero {
 				}
 
 				// Colocar los 5 tesoros aleatoriamente
-				int colocados = 0;
+				int TesoroColocado = 0;
 
-				while (colocados < 5) {
+				while (TesoroColocado < 5) {
 
 					int fila = aleatorio.nextInt(5);
 					int columna = aleatorio.nextInt(5);
 
 					if (tablero[fila][columna].equals(casillaOculta)) {
 						tablero[fila][columna] = tesoro;
-						colocados++;
+						TesoroColocado++;
 					}
 				}
 
 				// Colocar las 3 trampas aleatoriamente
-				colocados = 0;
+				TesoroColocado = 0;
 
-				while (colocados < 3) {
+				while (TesoroColocado < 3) {
 
 					int fila = aleatorio.nextInt(5);
 					int columna = aleatorio.nextInt(5);
 
 					if (tablero[fila][columna].equals(casillaOculta)) {
 						tablero[fila][columna] = trampa;
-						colocados++;
+						TesoroColocado++;
 					}
 				}
 

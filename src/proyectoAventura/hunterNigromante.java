@@ -35,6 +35,7 @@ public class hunterNigromante {
 
 		// ------------------------------MINIJUEGOS-------------------------------------------------------------------
 		Scanner sc = new Scanner(System.in);
+		Random rd = new Random();
 
 		// ARRAY CON LAS RUNAS DISPONIBLES
 
@@ -48,7 +49,7 @@ public class hunterNigromante {
 
 		for (int i = 0; i < secuencia.length; i++) {
 
-			secuencia[i] = (int) (Math.random() * runas.length);
+			secuencia[i] =rd.nextInt() ;
 
 		}
 
