@@ -49,7 +49,7 @@ public class hunterNigromante {
 
 		for (int i = 0; i < secuencia.length; i++) {
 
-			secuencia[i] =rd.nextInt() ;
+			secuencia[i] =rd.nextInt(runas.length) ;
 
 		}
 
@@ -64,7 +64,7 @@ public class hunterNigromante {
 
 		// MOSTRAR LA SECUENCIA
 
-		for (int i = 0; i < secuencia.length; i++) {
+		for (int i = 0; i < secuencia.length ; i++) {
 
 			System.out.print(runas[secuencia[i]] + " ");
 
@@ -130,7 +130,7 @@ public class hunterNigromante {
 
 				// COMPROBAR SI LA RUNA ES CORRECTA
 
-				if (respuesta - 1 != secuencia[i]) {
+				if (respuesta - 1 != secuencia[i]) { // Se pone una respuesta y se le resta uno.Si la secuencia es deistinto a la respuesta-1 = true
 
 					correcto = false;
 
