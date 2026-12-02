@@ -41,7 +41,7 @@ public class hunterMago {
 		Random rd =new Random();
 		
 		
-		int runaCorrecta = rd.nextInt(1,5);
+		int runaCorrecta = rd.nextInt(1,6);
 		int intentos = 2;
 		int respuesta = 0;
 
@@ -111,9 +111,9 @@ public class hunterMago {
 		Scanner sc = new Scanner(System.in);
 		Random aleatorio = new Random();
 
-		int numero1 = aleatorio.nextInt(9) + 1;
-		int numero2 = aleatorio.nextInt(9) + 1;
-		int numero3 = aleatorio.nextInt(9) + 1;
+		int numero1 = aleatorio.nextInt(1,10);
+		int numero2 = aleatorio.nextInt(1,10);
+		int numero3 = aleatorio.nextInt(1,10);
 
 		int resultado = numero1 + numero2 + numero3;
 		int respuesta;
@@ -227,15 +227,13 @@ public class hunterMago {
 				puntosEnemigo++;
 			} else {
 
-				eleccionEnemigo = aleatorio.nextInt(3) + 1;
+				eleccionEnemigo = aleatorio.nextInt(1,4);
 
 				System.out.println("\nEl espíritu ha elegido: " + eleccionEnemigo);
 
 				if (eleccionJugador == eleccionEnemigo) {
 					System.out.println("¡Empate! Ninguno consigue puntos.");
-				} else if ((eleccionJugador == 1 && eleccionEnemigo == 3)
-						|| (eleccionJugador == 2 && eleccionEnemigo == 1)
-						|| (eleccionJugador == 3 && eleccionEnemigo == 2)) {
+				} else if ((eleccionJugador == 1 && eleccionEnemigo == 3)|| (eleccionJugador == 2 && eleccionEnemigo == 1)|| (eleccionJugador == 3 && eleccionEnemigo == 2)) {
 
 					System.out.println("¡Has ganado la ronda!");
 					puntosJugador++;
