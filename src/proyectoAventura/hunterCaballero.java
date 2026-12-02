@@ -328,251 +328,170 @@ public class hunterCaballero {
 		// #####################################################################################################################################
 
 		Scanner sc = new Scanner(System.in);
-		Random aleatorio = new Random();
+		Random rd = new Random();
 
-		// Símbolos de las casillas
-		String tesoro = "♛";
-		String trampa = "☠";
-		String casillaVacia = "■";
-		String casillaOculta = "❔";
+		// ELEMENTOS DEL TABLERO
 
-		// HashMap que guarda los intentos que se pierden
-		HashMap<String, Integer> efectos = new HashMap<>();
+		String tesoro = "♛"; // Cofre del tesoro
+		String trampa = "☠"; // Trampa (pinchos, foso...)
+		String casillaVacia = "■"; // Sala vacia
+		String casillaOculta = "❔"; // Sala sin explorar 
 
-		efectos.put(tesoro, -1);
-		efectos.put(trampa, -2);
-		efectos.put(casillaVacia, -1);
+		int cantidadTesoros = 5;
+		int cantidadTrampas = 3;
 
-		int opcion = 0;
+		int puntosTesoro = 0; // PUNTUACION
+		int vidas = 12; // ANTORCHAS / VIDAS
 
-		// Menú principal
-		while (opcion != 2) {
+		// TABLERO OCULTO (lo que hay realmente) Y TABLERO VISIBLE (lo que ve el jugador)
 
-			System.out.println("\n===== BUSCADOR DE TESOROS =====");
-			System.out.println("1. Nueva partida");
-			System.out.println("2. Salir");
-			System.out.print("Elige una opción: ");
+		String[][] oculto = new String[5][5];
+		String[][] visible = new String[5][5];
 
-			// Comprobar que la opción sea un número entero
-			boolean numeroValido = false;
-
-			while (!numeroValido) {
-
-				String entrada = sc.nextLine();
-
-				try {
-					opcion = Integer.parseInt(entrada);
-					numeroValido = true;
-
-				} catch (NumberFormatException e) {
-					System.out.print("Introduce un número entero: ");
-				}
-			}
-
-			if (opcion == 1) {
-
-				// Crear un tablero nuevo
-				String[][] tablero = new String[5][5];
-
-				// Array para controlar las casillas descubiertas
-				boolean[][] descubiertas = new boolean[5][5];
-
-				// Inicializar todas las casillas como ocultas
-				for (int i = 0; i < 5; i++) {
-					for (int j = 0; j < 5; j++) {
-						tablero[i][j] = casillaOculta;
-					}
-				}
-
-				// Colocar los 5 tesoros aleatoriamente
-				int TesoroColocado = 0;
-
-				while (TesoroColocado < 5) {
-
-					int fila = aleatorio.nextInt(5);
-					int columna = aleatorio.nextInt(5);
-
-					if (tablero[fila][columna].equals(casillaOculta)) {
-						tablero[fila][columna] = tesoro;
-						TesoroColocado++;
-					}
-				}
-
-				// Colocar las 3 trampas aleatoriamente
-				TesoroColocado = 0;
-
-				while (TesoroColocado < 3) {
-
-					int fila = aleatorio.nextInt(5);
-					int columna = aleatorio.nextInt(5);
-
-					if (tablero[fila][columna].equals(casillaOculta)) {
-						tablero[fila][columna] = trampa;
-						TesoroColocado++;
-					}
-				}
-
-				// Rellenar las posiciones restantes con casillas vacías
-				for (int i = 0; i < 5; i++) {
-					for (int j = 0; j < 5; j++) {
-
-						if (tablero[i][j].equals(casillaOculta)) {
-							tablero[i][j] = casillaVacia;
-						}
-					}
-				}
-
-				// Reiniciar los contadores de la partida
-				int intentos = 12;
-				int tesorosEncontrados = 0;
-
-				// Desarrollo de la partida
-				while (intentos > 0 && tesorosEncontrados < 5) {
-
-					// Mostrar el tablero
-					System.out.println("\n    1  2  3  4  5");
-
-					for (int i = 0; i < 5; i++) {
-
-						System.out.print((i + 1) + "   ");
-
-						for (int j = 0; j < 5; j++) {
-
-							if (descubiertas[i][j]) {
-								System.out.print(tablero[i][j] + "  ");
-							} else {
-								System.out.print(casillaOculta + "  ");
-							}
-						}
-
-						System.out.println();
-					}
-
-					// Mostrar el estado de la partida
-					System.out.println("\nIntentos restantes: " + intentos);
-					System.out.println("Tesoros encontrados: " + tesorosEncontrados + "/5");
-
-					int fila = 0;
-					int columna = 0;
-
-					// Pedir una fila válida
-					numeroValido = false;
-
-					while (!numeroValido || fila < 1 || fila > 5) {
-
-						System.out.print("\nIntroduce una fila (1-5): ");
-						String entrada = sc.nextLine();
-
-						try {
-							fila = Integer.parseInt(entrada);
-							numeroValido = true;
-
-							if (fila < 1 || fila > 5) {
-								System.out.println("La fila debe estar entre 1 y 5.");
-								numeroValido = false;
-							}
-
-						} catch (NumberFormatException e) {
-							System.out.println("Debes introducir un número entero.");
-							numeroValido = false;
-						}
-					}
-
-					// Pedir una columna válida
-					numeroValido = false;
-
-					while (!numeroValido || columna < 1 || columna > 5) {
-
-						System.out.print("Introduce una columna (1-5): ");
-						String entrada = sc.nextLine();
-
-						try {
-							columna = Integer.parseInt(entrada);
-							numeroValido = true;
-
-							if (columna < 1 || columna > 5) {
-								System.out.println("La columna debe estar entre 1 y 5.");
-								numeroValido = false;
-							}
-
-						} catch (NumberFormatException e) {
-							System.out.println("Debes introducir un número entero.");
-							numeroValido = false;
-						}
-					}
-
-					// Pasar las coordenadas a índices del array
-					fila--;
-					columna--;
-
-					// Comprobar si la casilla ya estaba descubierta
-					if (descubiertas[fila][columna]) {
-
-						System.out.println("¡Esa casilla ya ha sido descubierta!");
-						System.out.println("No has perdido ningún intento.");
-
-					} else {
-
-						// Marcar la casilla como descubierta
-						descubiertas[fila][columna] = true;
-
-						// Obtener el contenido de la casilla
-						String elemento = tablero[fila][columna];
-
-						System.out.println("\nHas encontrado: " + elemento);
-
-						// Sumar un tesoro si corresponde
-						if (elemento.equals(tesoro)) {
-							tesorosEncontrados++;
-							System.out.println("¡Has encontrado un tesoro!");
-
-						} else if (elemento.equals(trampa)) {
-							System.out.println("¡Cuidado! Has caído en una trampa.");
-
-						} else {
-							System.out.println("La casilla está vacía.");
-						}
-
-						// Aplicar la pérdida de intentos del HashMap
-						intentos = intentos + efectos.get(elemento);
-					}
-				}
-
-				// Mostrar el tablero completo al terminar
-				System.out.println("\n===== TABLERO FINAL =====");
-				System.out.println("    1  2  3  4  5");
-
-				for (int i = 0; i < 5; i++) {
-
-					System.out.print((i + 1) + "   ");
-
-					for (int j = 0; j < 5; j++) {
-						System.out.print(tablero[i][j] + "  ");
-					}
-
-					System.out.println();
-				}
-
-				// Comprobar el resultado de la partida
-				if (tesorosEncontrados == 5) {
-					DatosCompartidos.minijuegoGanado = true;
-					System.out.println("\n¡VICTORIA! Has encontrado los cinco tesoros.");
-				} else {
-					System.out.println("\n¡DERROTA! Te has quedado sin intentos.");
-				}
-
-				System.out.println("Tesoros encontrados: " + tesorosEncontrados + "/5");
-				System.out.println("Intentos restantes: " + intentos);
-
-			} else if (opcion == 2) {
-
-				System.out.println("\n¡Gracias por jugar!");
-
-			} else {
-
-				System.out.println("Opción no válida. Elige 1 o 2.");
+		for (int i = 0; i < oculto.length; i++) {
+			for (int j = 0; j < oculto[i].length; j++) {
+				oculto[i][j] = casillaVacia;
+				visible[i][j] = casillaOculta;
 			}
 		}
 
+		// COLOCAR TESOROS Y TRAMPAS EN POSICIONES ALEATORIAS
+
+		int colocados = 0;
+		while (colocados < cantidadTesoros) {
+			int f = rd.nextInt(5);
+			int c = rd.nextInt(5);
+			if (oculto[f][c].equals(casillaVacia)) {
+				oculto[f][c] = tesoro;
+				colocados++;
+			}
+		}
+
+		colocados = 0;
+		while (colocados < cantidadTrampas) {
+			int f = rd.nextInt(5);
+			int c = rd.nextInt(5);
+			if (oculto[f][c].equals(casillaVacia)) {
+				oculto[f][c] = trampa;
+				colocados++;
+			}
+		}
+
+		// PRESENTACION
+
+		System.out.println("========================================");
+		System.out.println("      LA MAZMORRA DEL REY MALDITO");
+		System.out.println("========================================");
+		System.out.println("Te adentras en las catacumbas de un castillo en ruinas.");
+		System.out.println("Hay " + cantidadTesoros + " cofres del tesoro escondidos y " + cantidadTrampas
+				+ " trampas mortales.");
+		System.out.println("Tu antorcha se consume: cada sala explorada te cuesta vida.");
+		System.out.println();
+		System.out.println("|T| Cofre (-1 vida, +1 tesoro)");
+		System.out.println("|P| Trampa (-2 vidas)");
+		System.out.println("|.| Sala vacia (-1 vida)");
+		System.out.println("|?| Sala sin explorar");
+
+		// BUCLE PRINCIPAL
+
+		while (vidas > 0 && puntosTesoro < cantidadTesoros) {
+
+			// MOSTRAR TABLERO
+
+			System.out.println("\n     1   2   3   4   5");
+			for (int i = 0; i < visible.length; i++) {
+				System.out.print((i + 1) + "  ");
+				for (int j = 0; j < visible[i].length; j++) {
+					System.out.print(visible[i][j] + " ");
+				}
+				System.out.println();
+			}
+
+			System.out.println("\nTesoros: " + puntosTesoro + "/" + cantidadTesoros + "  |  Vidas: " + vidas);
+
+			// PEDIR COORDENADAS (validando que sean numeros)
+
+			int fila = -1;
+			int columna = -1;
+			boolean casillaValida = false;
+
+			while (!casillaValida) {
+
+				System.out.print("Fila y columna (1-5): ");
+
+				if (!sc.hasNextInt()) {
+					System.out.println("Debes introducir numeros.");
+					sc.next();
+					continue;
+				}
+				fila = sc.nextInt() - 1;
+
+				if (!sc.hasNextInt()) {
+					System.out.println("Debes introducir numeros.");
+					sc.next();
+					continue;
+				}
+				columna = sc.nextInt() - 1;
+
+				if (fila < 0 || fila > 4 || columna < 0 || columna > 4) {
+					System.out.println("Fuera de rango.");
+				} else if (!visible[fila][columna].equals(casillaOculta)) {
+					System.out.println("Ya has explorado esa sala.");
+				} else {
+					casillaValida = true;
+				}
+			}
+
+			// REVELAR LA CASILLA Y APLICAR SU EFECTO
+
+			String contenido = oculto[fila][columna];
+			visible[fila][columna] = contenido;
+
+			if (contenido.equals(tesoro)) {
+				puntosTesoro++;
+				vidas--;
+				System.out.println("\n¡Has abierto un cofre lleno de oro y joyas!");
+			} else if (contenido.equals(trampa)) {
+				vidas -= 2;
+				System.out.println("\n¡Una trampa de pinchos te ha herido!");
+			} else {
+				vidas--;
+				System.out.println("\nLa sala esta vacia, solo hay polvo y telaranas.");
+			}
+
+			if (vidas < 0) {
+				vidas = 0;
+			}
+		}
+
+		// RESULTADO FINAL (se muestra el tablero completo)
+
+		System.out.println("\nMapa de la mazmorra:");
+		for (int i = 0; i < oculto.length; i++) {
+			for (int j = 0; j < oculto[i].length; j++) {
+				System.out.print(oculto[i][j] + " ");
+			}
+			System.out.println();
+		}
+
+		if (puntosTesoro == cantidadTesoros) {
+			System.out.println("\n¡Has salido victorioso de la mazmorra con todos los tesoros!");
+		} else {
+			System.out.println("\nTU ANTORCHA SE HA APAGADO... TE HAS MUERTO.");
+			System.out.println("Tesoros recogidos: " + puntosTesoro + "/" + cantidadTesoros);
+		}
 	}
+
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+
 }
+
