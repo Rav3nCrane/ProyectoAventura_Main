@@ -22,6 +22,7 @@ public class MotorCombate {
 		int estaminaHunter = DatosCompartidos.estaminaHunter;
 		final int maxManaHunter = DatosCompartidos.manaHunter;
 		final int maxEstaminaHunter = DatosCompartidos.estaminaHunter;
+		final int maxVidaHunter = DatosCompartidos.vidaHunter;
 
 		// Enemigo
 		int vidaGuardian = DatosCompartidos.vidaGuardian;
@@ -33,6 +34,7 @@ public class MotorCombate {
 		int estaminaGuardian = DatosCompartidos.estaminaGuardian;
 		final int maxManaGuardian = DatosCompartidos.manaGuardian;
 		final int maxEstaminaGuardian = DatosCompartidos.estaminaGuardian;
+		final int maxVidaGuardian = DatosCompartidos.vidaGuardian;
 
 		// Combate por turnos:
 		combateEnCurso = true;
@@ -77,7 +79,7 @@ public class MotorCombate {
 				danioHunter = Math.max(0, poderMagicoHunter * 2 - defensaGuardian);
 			} else if (opcion == 5) {
 				danioHunter = 0;
-				vidaHunter += 20;
+				vidaHunter = Math.min(maxVidaHunter, vidaHunter + 20);
 				estaminaHunter = Math.min(maxEstaminaHunter, estaminaHunter + 2);
 				manaHunter = Math.min(maxManaHunter, manaHunter + 1);
 				System.out.println("\nDescansas y recuperas energía.");
@@ -170,8 +172,10 @@ public class MotorCombate {
 			}
 
 			// Recuperación pasiva al final de cada turno
+			vidaHunter = Math.min(maxVidaHunter, vidaHunter + 1);
 			estaminaHunter = Math.min(maxEstaminaHunter, estaminaHunter + 1);
 			manaHunter = Math.min(maxManaHunter, manaHunter + 1);
+			vidaGuardian = Math.min(maxVidaGuardian, vidaGuardian + 1);
 			estaminaGuardian = Math.min(maxEstaminaGuardian, estaminaGuardian + 1);
 			manaGuardian = Math.min(maxManaGuardian, manaGuardian + 1);
 		}
